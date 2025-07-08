@@ -77,3 +77,39 @@ public class PageMasterCreator {
 }
 
 ```
+
+### 2. Text Style Definitions
+
+The `TextStyle` record is defined in the` package de.kaiser.model.style` and defines a reusable, named font style within the application. It encapsulates all the necessary attributes to describe a specific text appearance, such as for a headline or body text.
+
+
+#### Json Example
+
+Here is an example of how a list of TextStyle objects might look in a `.json` file:
+
+```json
+
+[
+  {
+    "name": "headline",
+    "font-size": "18pt",
+    "font-family-name": "Helvetica",
+    "font-weight": "400",
+    "font-style": "normal"
+  },
+  {
+    "name": "normal-text",
+    "font-size": "11pt",
+    "font-family-name": "Times New Roman",
+    "font-weight": "400",
+    "font-style": "normal"
+  },
+  {
+    "name": "emphasis",
+    "font-size": "11pt",
+    "font-family-name": "Times New Roman",
+    "font-weight": "400",
+    "font-style": "italic"
+  }
+]
+```
