@@ -51,7 +51,7 @@ public class PageMasterCreator {
    List<PageMasterSequence> pageMasterSequenceList(){
       PageMasterSequence pageMasterSequence = new PageMasterSequence( 
                                                  "page-master-name", // the name
-                                                 "210mm" // the page width
+                                                 "210mm" // the page width usw.
                                                    )
    }
 }
