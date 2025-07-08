@@ -2,7 +2,7 @@
 
 The `de.kaiser.model.style package` is the core of the visual design in this library. It defines how documents and their individual elements (paragraphs, tables, etc.) are rendered. The central class that bundles all style information from the `style.json` file is the `StyleSheet`.
 
-## Architectural Overview
+## 🏛️ Architectural Overview
 
 The styling system is based on four central concepts, which are configured in `style.json` or the `StyleSheet` class:
 
