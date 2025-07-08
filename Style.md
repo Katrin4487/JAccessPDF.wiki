@@ -86,7 +86,17 @@ Defines the sequence of page layouts. This can be used, for example, to specify 
     "footer-extent": "1cm"
     
   }
-
 ]
+
+```
+
+An example in Java is:
+
+```java
+
+public class PageMasterCreator {
+
+public List<PageMasterSequence> pageMasterSequenceList = new pageMasterSequenceList();
+}
 
 ```
