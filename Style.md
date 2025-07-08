@@ -51,10 +51,42 @@ Defines the sequence of page layouts. This can be used, for example, to specify 
 
 "page-sequence-masters": [
   {
+    "name": "first-page-sequence",
+ "page-width": "210mm",
+    "page-height": "297mm",
+    "margin-top": "2cm",
+    "margin-bottom": "2cm",
+    "margin-left": "2.5cm",
+    "margin-right": "2.5cm",
+    "header-extent": "1cm",
+    "footer-extent": "1cm"
+    
+  },
+{
     "name": "default-sequence",
-    "first-page": "title-page-master",
-    "rest-pages": "content-page-master"
+    "page-width": "210mm",
+    "page-height": "297mm",
+    "margin-top": "2cm",
+    "margin-bottom": "2cm",
+    "margin-left": "2.5cm",
+    "margin-right": "2.5cm",
+    "header-extent": "1cm",
+    "footer-extent": "1cm"
+    
+  },
+{
+    "name": "last-sequence",
+    "page-width": "210mm",
+    "page-height": "297mm",
+    "margin-top": "2cm",
+    "margin-bottom": "2cm",
+    "margin-left": "2.5cm",
+    "margin-right": "2.5cm",
+    "header-extent": "1cm",
+    "footer-extent": "1cm"
+    
   }
+
 ]
 
 ```
