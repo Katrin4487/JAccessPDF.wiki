@@ -49,10 +49,30 @@ An example in Java is:
 public class PageMasterCreator {
 
    List<PageMasterSequence> pageMasterSequenceList(){
-      PageMasterSequence pageMasterSequence = new PageMasterSequence( 
-                                                 "page-master-name", // the name
-                                                 "210mm" // the page width usw.
-                                                   )
+      PageMasterStyle style = new PageMasterStyle(
+                "Standard Layout",
+                "29.7cm",
+                "21cm",
+                "2cm",
+                "2cm",
+                "2.5cm",
+                "2.5cm",
+                "1.5cm",
+                "1.5cm"
+        );
+     PageMasterStyle style2 = new PageMasterStyle(
+                "Standard Layout 2",
+                "29.7cm",
+                "21cm",
+                "2cm",
+                "2cm",
+                "2.5cm",
+                "2.5cm",
+                "1cm",
+                "1cm"
+        );
+     return List.of(style1,style2);
+
    }
 }
 
