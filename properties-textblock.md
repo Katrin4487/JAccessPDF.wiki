@@ -1,0 +1,45 @@
+1. Element Properties
+The rules within the properties object of an ElementStyle are structured by a hierarchy of Java classes. This section details that hierarchy and the common properties available.
+
+1.1 Class Hierarchy of Properties
+The foundation for block-level elements (like paragraphs or images) is the ElementBlockStyleProperties class. This class is indirectly abstract; its package-private constructor prevents it from being instantiated directly from outside its package. It consolidates all the common properties shared by block-level elements.
+
+Specific property classes inherit from this base class:
+
+ImageStyleProperties and SectionStyleProperties inherit directly.
+
+TextBlockStyleProperties also inherits and serves as the parent class for further text-based blocks:
+
+ParagraphStyleProperties and HeadlineProperties are its child classes.
+
+1.2 Common Properties for Block-Level Elements
+The following properties are defined in the base class ElementBlockStyleProperties and are available for most block-level elements:
+
+Spacing & Indentation
+
+space-before / space-after (String): Defines the vertical space before or after the element.
+
+start-indent / end-indent (String): Sets the indentation from the left and right edges.
+
+Padding
+
+padding (String): A shorthand to set the padding on all four sides simultaneously.
+
+padding-top / padding-bottom / padding-left / padding-right (String): Sets the padding for each side individually.
+
+Border
+
+border (String): A shorthand to define the border on all four sides.
+
+border-top / border-bottom / border-left / border-right (String): Defines the border for each side individually.
+
+Background
+
+background-color (String): Sets the background color (e.g., #FFFFFF or a color name).
+
+Layout & Break Control
+
+keep-with-next (Boolean): When true, it attempts to keep the element on the same page as the following element.
+
+page-break-before (Boolean): When true, it forces a page break before the element.
+
