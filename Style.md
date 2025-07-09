@@ -218,3 +218,19 @@ The following example shows a list of `ElementStyle` objects in the `.json` conf
 * **properties (Dictionary):** A key-value map that contains the specific style properties for the `target-element`.
 
 **Important Note:** The allowed keys and values within the properties object depend on the `target-element`. For each element type, there is a dedicated Properties class that precisely specifies which parameters are valid for that element.
+
+#### Java Example
+
+```java
+import de.kaiser.model.style.HeadlineStyleProperties;
+import de.kaiser.model.style.ElementStyle;
+
+class ElementStyleGenerator {
+
+   public void generateElementStyle(){
+      HeadlineStyleProperties properties = new HeadlineStyleProperties();
+      ElementStyle elementStyle = new ElementStyle("main-headline", StyleTargetTypes.HEADLINE, properties);
+
+      return elementStyle
+   }     
+}
