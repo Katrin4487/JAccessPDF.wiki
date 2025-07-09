@@ -139,3 +139,25 @@ The mapping works as follows:
 * The `font-family-name` must match a parent name entry in the `font-families` list.
 * Within that font family, there must be a `font-type` definition that has the exact same values for `font-weight` and `font-style`.
 * These three values together act as the unique identifier that allows the system to map a specific font file to the text style.
+
+#### Java Example
+
+```java
+import de.kaiser.model.style.TextStyle;
+
+class TextStyleGenerator {
+
+
+    TextStyle createTextStyle() {
+      
+        String name = "headline-font";
+        String fontSize = "16px";
+        String fontFamilyName = "Arial";
+        String fontWeight = "bold";
+        String fontStyle = "italic";
+
+        TextStyle textStyle = new TextStyle(name, fontSize, fontFamilyName, fontWeight, fontStyle);
+        return textStyle;
+    }
+}
+```
