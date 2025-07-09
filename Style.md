@@ -13,17 +13,17 @@ The styling system is based on four central concepts, which are configured in `s
 
 * **Style Resolution**: The internal mechanism that inherits and applies styles.
 
-### 1. Layout Definitions (page-master-styles & page-sequence-masters)
+### 1. Layout Definitions
 
-This is where the basic layout of each page is defined.
+This section defines the fundamental layout properties of pages within the document. It is divided into master styles for single pages (page-master-styles) and sequences that determine how these master pages are used (page-sequence-masters). Second is not implemented yet.
 
-#### PageMasterStyle (simple-page-master)
+#### `PageMasterStyle` (`simple-page-master`)
 
-Defines the layout of a single page template (e.g., size, margins, header/footer regions).
+A `PageMasterStyle` defines the layout for a single page template. This includes its physical dimensions (like size and margins) and the space reserved for headers and footers.
 
-**JSON Example:**
+#### JSON Example
 
-```json
+The following example shows how a list of `PageMasterStyle` objects might be defined in the `.json` configuration file:
 
 "page-master-styles": [
   {
@@ -39,9 +39,19 @@ Defines the layout of a single page template (e.g., size, margins, header/footer
   }
 ]
 
-```
+#### Attribute Explanations
 
+* **name (String):** A unique identifier for the page master style.
+* **page-width (String):** The total width of the page. The value must include a unit (e.g., mm, cm, in).
+* **page-height (String):** The total height of the page. The value must include a unit.
+* **margin-top (String):** The size of the top margin.
+* **margin-bottom (String):** The size of the bottom margin.
+* **margin-left (String):** The size of the left margin.
+* **margin-right (String):** The size of the right margin.
+* **header-extent (String):** The amount of space reserved for the page header, measured from the top edge of the page.
+* **footer-extent (String):** The amount of space reserved for the page footer, measured from the bottom edge of the page.
 
+#### Java Example
 An example in Java is:
 
 ```java
@@ -80,15 +90,13 @@ public class PageMasterCreator {
 
 ### 2. Text Style Definitions
 
-The `TextStyle` record is defined in the` package de.kaiser.model.style` and defines a reusable, named font style within the application. It encapsulates all the necessary attributes to describe a specific text appearance, such as for a headline or body text.
+The `TextStyle` record, defined in the `de.kaiser.model.style package`, represents a reusable, named font style within the application. It encapsulates all the necessary attributes to describe a specific text appearance, such as for a headline or body text. Using these styles ensures a consistent look and feel across the application.
 
+### JSON Example
 
-#### Json Example
-
-Here is an example of how a list of TextStyle objects might look in a `.json` file:
+The text styles can be configured via a `.json` file. The following example shows a list of `TextStyle` objects as they might be defined in the configuration file:
 
 ```json
-
 [
   {
     "name": "headline",
@@ -113,3 +121,21 @@ Here is an example of how a list of TextStyle objects might look in a `.json` fi
   }
 ]
 ```
+
+#### Attribute Explanations
+
+* **name (String):** A unique identifier for the text style. This name is used to reference the style elsewhere in the application.
+* **font-size (String):** Defines the font size. The value should be specified with a unit, such as pt (points) or px (pixels).
+* **font-family-name (String):** The name of the font family to be used (e.g., "Helvetica", "Times New Roman").
+* **font-weight (String):** Specifies the weight of the font. A value of "400" corresponds to normal weight, while "700" is bold.
+* **font-style (String):** Defines the font style, such as "normal" or "italic".
+
+#### Font Mapping Constraint
+
+It is crucial that for each `TextStyle`, the triplet of `font-family-name`, `font-weight`, and `font-style` has a direct counterpart in the `font-families` list (see section: Fonts).
+
+The mapping works as follows:
+
+* The `font-family-name` must match a parent name entry in the `font-families` list.
+* Within that font family, there must be a `font-type` definition that has the exact same values for `font-weight` and `font-style`.
+* These three values together act as the unique identifier that allows the system to map a specific font file to the text style.
