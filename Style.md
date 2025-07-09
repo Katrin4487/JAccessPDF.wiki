@@ -207,14 +207,14 @@ The following example shows a list of `ElementStyle` objects in the `.json` conf
 
 * **name (String):** A unique identifier for the element style.
 *  **target-element (String):** Defines which element type this style applies to. Each style can only be assigned to a single element type. The permissible values are defined as constants in` de.kaiser.model.style.StyleTargetTypes` and include:
-  * headline
-  * paragraph
-  * list
-  * table
-  * table-cell
-  * section
-  * text-run
-  * image
+   * headline
+   * paragraph
+   * list
+   * table
+   * table-cell
+   * section
+   * text-run
+   * image
 * **properties (Dictionary):** A key-value map that contains the specific style properties for the `target-element`.
 
 **Important Note:** The allowed keys and values within the properties object depend on the `target-element`. For each element type, there is a dedicated Properties class that precisely specifies which parameters are valid for that element.
