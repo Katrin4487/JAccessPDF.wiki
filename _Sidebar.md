@@ -7,7 +7,7 @@
 ### Creating PDFs
 * **[Fonts](Fonts)**
 * **[Style](Style)**
-   * **[Properties TextBlock (Paragraph & Headline)](properties-textblock)**
+   * **[Element Style Properties: Block vs. Inline Style](properties-elements)**
 * **[Structure](Structure)**
 
 ### Merge PDFs and Fill AcroForms
