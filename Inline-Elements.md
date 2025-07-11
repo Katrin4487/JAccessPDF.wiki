@@ -76,3 +76,18 @@ Here is how these elements can be combined inside a `Paragraph`:
   ]
 }
 ```
+
+## Usage in Java
+
+```java
+import de.kaiser.model.structure.*;
+
+TextRun textRun = new TextRun("This is a simple text run.", "normal-text-style", null);
+Hyperlink link = new Hyperlink("Visit our website", "link-style", "https://example.com");
+List<InlineElement> footnoteContent = List.of(
+    textRun,link
+);
+
+Footnote footnote = new Footnote("1", "footnote-style", footnoteContent);
+PageNumber pageNum = new PageNumber("page-number-style");
+```
