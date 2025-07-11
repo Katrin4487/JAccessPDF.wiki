@@ -42,7 +42,9 @@ class DocumentCreator {
    public Document createDocument(){
        Metadata metadata = new Metadata("A title");
        List<PageSequence> sequences = Collections.singletonList(new PageSequence("main"));
-        Document document = new Document(metadata, sequences);
+       Document document = new Document(metadata, sequences);
+
+       return document;
    }
 }
   
