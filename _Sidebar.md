@@ -12,6 +12,7 @@
    * **[Document, Page Sequences and Metadata](Document-Page-Sequences-and-Metadata)**
    * **[Content Areas and Elements (Overview)](Content-Areas-and-Elements)**
    * **[Text Elements](Text-Elements)**
+   * **[Inline Elements](Inline-Elements)**
 
 
 ### Merge PDFs and Fill AcroForms
