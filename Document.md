@@ -49,10 +49,13 @@ class DocumentCreator {
 }
   
 ```
+
+# The Metadata
+
 The `Metadata` class holds all metadata for a document, such as its title, author, and accessibility settings. It is designed to be robust, applying sensible defaults for any properties that are not explicitly provided.
 
 ---
-#### Properties
+## Properties
 
 | Property (`.json`)    | Java Type         | Description                                                                                              |
 | --------------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
@@ -66,11 +69,11 @@ The `Metadata` class holds all metadata for a document, such as its title, autho
 | `display-doc-title`   | `Boolean`         | A flag to instruct the PDF viewer to display the document title. Defaults to `true`.                     |
 
 ---
-#### Usage
+## Usage
 
 This class can be used in two primary ways: by deserializing from a JSON file or by creating it programmatically in Java using its builder.
 
-##### 1. From JSON (`structure.json`)
+### 1. From JSON (`structure.json`)
 
 When defining the document structure in JSON, you only need to specify the properties you want to set. Any omitted properties will automatically receive their default values.
 
@@ -88,7 +91,7 @@ When defining the document structure in JSON, you only need to specify the prope
 
 In this example, language will default to "de-DE" and creation-date will be set to the time of processing.
 
-#### 2. In Java (Builder Pattern)
+### 2. In Java (Builder Pattern)
 The recommended way to create Metadata objects in code is with the fluent builder pattern. The title is required to start the builder.
 
 Example:
