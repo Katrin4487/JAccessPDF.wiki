@@ -9,7 +9,9 @@
 * **[Style](Style)**
    * **[Element Style Properties: Block vs. Inline Style](properties-elements)**
 * **[Structure](Structure)**
-   * **[Document](Document)**
+   * **[Document, Page Sequences and Metadata](Document-Page-Sequences-and-Metadata)**
+   * **[Content Areas and Elements (Overview)](Content-Areas-and-Elements)**
+
 
 ### Merge PDFs and Fill AcroForms
 * **[Merge Multiple PDFs](Merge-PDFs)**
