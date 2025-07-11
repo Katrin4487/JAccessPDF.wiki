@@ -18,7 +18,7 @@ This record directly maps to the root of the structure.json file. When the JSON 
   },
   "page-sequences": [
     {
-      "type": "main-content",
+      "style-class": "main-content",
       "header": {  },
       "body": {  },
       "footer": {  }
@@ -111,3 +111,39 @@ Metadata metadata = Metadata.builder("My Programmatic Document")
 
 // The resulting object will have displayDocTitle=true and a current creationDate.
 ```
+
+# The Page Sequence(s)
+
+A `PageSequence` represents a section of the document that shares a common layout and styling. For example, a document might have one sequence for the title page and another for the main body content, each with its own header, footer, and page master defined by its style class.
+
+---
+## Properties
+
+| Property (`.json`)    | Java Type       | Description                                                                                               |
+| --------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
+| `style-class`         | `String`        | **Required.** The name of the style class that defines the page layout (page master, margins, etc.).        |
+| `body`                | `ContentArea`   | The main content area of the pages in this sequence.                                                      |
+| `header`              | `ContentArea`   | The content for the page header region. Can be null.                                                      |
+| `footer`              | `ContentArea`   | The content for the page footer region. Can be null.                                                      |
+
+---
+## Usage
+
+Instances of `PageSequence` are created programmatically using the builder pattern. The `styleClass` is mandatory and must be provided to the builder's constructor.
+
+### In Java (Builder Pattern)
+
+The builder allows for a flexible and readable way to construct a `PageSequence` with any combination of a body, header, or footer.
+
+```java
+// A sequence with a header, body, and footer
+PageSequence mainContent = PageSequence.builder("main-body-style")
+                                         .header(myHeader)
+                                         .body(myBody)
+                                         .footer(myFooter)
+                                         .build();
+
+// A simple sequence with only a body
+PageSequence titlePage = PageSequence.builder("title-page-style")
+                                     .body(titleBody)
+                                     .build();
