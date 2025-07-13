@@ -46,5 +46,6 @@ The class `InlineElementStyleProperties` holds the style properties of inline el
 
 `InlineTextElementStyleProperties` (abstract) is a direct chilf or `InlineElementStyleProperties`. Every Child has the following properties:
 
-* **`TextStyleName`:** (`text-style-name`) (unique) name of the `TextStyle`,
-* **`TextColor`:** (`text-color`) color of the text (e.g. green or #ffff ...)
+* **`textStyleName`:** (`text-style-name`) (unique) name of the `TextStyle` as `String`,
+* **`textColor`:** (`text-color`) color of the text (e.g. green or #ffff ...) as `String`,
+* **`textDecoration`:** (`text-decoration`) decoration attribute (underline, overline, line-through, blink) as `String`.
