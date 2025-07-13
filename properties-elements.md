@@ -51,3 +51,6 @@ The class `InlineElementStyleProperties` holds the style properties of inline el
 * **`textStyleName`:** (`text-style-name`) (unique) name of the `TextStyle` as `String`,
 * **`textColor`:** (`text-color`) color of the text (e.g. green or #ffff ...) as `String`,
 * **`textDecoration`:** (`text-decoration`) decoration attribute (underline, overline, line-through, blink) as `String`.
+
+A child on InlineTextElementStyleProperties is the class TextRunStyleProperties. This class holds the Properties of TextRun objects but also for Hyperlinks. It has the following additional properties:
+* **`baselineShift`:** (`baseline-shift`) shift attribute or height (super, sup, 3pt, 10%, -5pt...)
