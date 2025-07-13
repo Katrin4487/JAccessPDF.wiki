@@ -2,7 +2,7 @@
 
 The rules within the properties object of an `ElementStyle `are structured by a hierarchy of Java classes. This section details that hierarchy and the common properties available.
 
-## Class Hierarchy of Properties
+## Class Hierarchy of Block Style Properties
 
 The foundation for block-level elements (like paragraphs or images) is the `ElementBlockStyleProperties` class. This class is indirectly abstract; its package-private constructor prevents it from being instantiated directly from outside its package. It consolidates all the common properties shared by block-level elements.
 
@@ -41,3 +41,10 @@ The following properties are defined in the base class `ElementBlockStylePropert
 
 * **`page-break-before` (Boolean)**: When true, it forces a page break before the element.
 
+### Common Properties For Inline Elements
+The class `InlineElementStyleProperties` holds the style properties of inline elements. Every inline element style has the property `backgroundColor` (`background-color`).
+
+`InlineTextElementStyleProperties` (abstract) is a direct chilf or `InlineElementStyleProperties`. Every Child has the following properties:
+
+* **`TextStyleName`:** (`text-style-name`) (unique) name of the `TextStyle`,
+* **`TextColor`:** (`text-color`) color of the text (e.g. green or #ffff ...)
