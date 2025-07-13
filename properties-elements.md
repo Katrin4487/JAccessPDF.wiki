@@ -44,6 +44,8 @@ The following properties are defined in the base class `ElementBlockStylePropert
 ### Common Properties For Inline Elements
 The class `InlineElementStyleProperties` holds the style properties of inline elements. Every inline element style has the property `backgroundColor` (`background-color`).
 
+
+#### Inline Text Element Styles
 `InlineTextElementStyleProperties` (abstract) is a direct chilf or `InlineElementStyleProperties`. Every Child has the following properties:
 
 * **`textStyleName`:** (`text-style-name`) (unique) name of the `TextStyle` as `String`,
