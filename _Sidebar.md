@@ -8,6 +8,7 @@
 * **[Fonts](Fonts)**
 * **[Style](Style)**
    * **[Element Style Properties: Block vs. Inline Style](properties-elements)**
+   * **[List Style Properties](properties-lists)**
 * **[Structure](Structure)**
    * **[Document, Page Sequences and Metadata](Document-Page-Sequences-and-Metadata)**
    * **[Content Areas and Elements (Overview)](Content-Areas-and-Elements)**
