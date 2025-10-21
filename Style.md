@@ -86,7 +86,7 @@ public class PageMasterCreator {
                 "2.5cm",
                 "2.5cm",
                  "1",
-                 "0.5",
+                 "0.5cm",
                 "1cm",
                 "1cm"
         );
