@@ -58,45 +58,61 @@ The following example shows how a list of `PageMasterStyle` objects might be def
 * **footer-extent (String):** The amount of space reserved for the page footer, measured from the bottom edge of the page. The value must include a unit (e.g., mm, cm, in).
 
 #### Java Example
-An example in Java is:
+
+You can create page styles by setting all values manually, or (recommended) by using the convenient `PageSize` enum.
 
 ```java
+import de.kaiser.model.style.PageMasterStyle;
+import de.kaiser.model.style.PageMasterStyle.PageSize; // Enum importieren
+import java.util.List;
 
 public class PageMasterCreator {
 
-   List<PageMasterSequence> pageMasterSequenceList(){
-      PageMasterStyle style = new PageMasterStyle(
-                "Standard Layout",
-                "29.7cm",
-                "21cm",
-                "2cm",
-                "2cm",
-                "2.5cm",
-                "2.5cm",
-                "2",
-                "0.5cm",
-                "1.5cm",
-                "1.5cm"
-        );
-     PageMasterStyle style2 = new PageMasterStyle(
-                "Standard Layout 2",
-                PageSize.A4_PORTRAIT
-                "2cm",
-                "2cm",
-                "2.5cm",
-                "2.5cm",
-                 "1",
-                 "0.5cm",
-                "1cm",
-                "1cm"
-        );
-     return List.of(style1,style2);
+    /**
+     * Creates a list of available page layouts.
+     */
+    public List<PageMasterStyle> createPageStyles() {
 
-   }
+        // --- Option 1: Using the PageSize enum (Recommended) ---
+        // Ideal for standard sizes like A4, A5 etc.
+        PageMasterStyle a4Style = new PageMasterStyle(
+                "Standard-A4",
+                PageSize.A4_PORTRAIT,
+                "2cm",      // marginTop
+                "2cm",      // marginBottom
+                "2.5cm",    // marginLeft
+                "2.5cm",    // marginRight
+                "1.5cm",    // headerExtent
+                "1.5cm",    // footerExtent
+                "1",        // columnCount
+                "0cm"       // columnGap
+        );
+
+        // --- Option 2: Using the simple default constructor ---
+        // This creates a default A4 Portrait page.
+        PageMasterStyle defaultA4 = new PageMasterStyle("A4-Default");
+
+
+        // --- Option 3: Defining all values manually ---
+        // Useful for fully custom page sizes.
+        PageMasterStyle customStyle = new PageMasterStyle(
+                "Zweispaltig-Custom",
+                "29.7cm",   // pageHeight
+                "21cm",     // pageWidth
+                "1cm",      // marginTop
+                "2cm",      // marginBottom
+                "2cm",      // marginLeft
+                "1cm",      // marginRight
+                "2cm",      // headerExtent
+                "9cm",      // footerExtent
+                "2",        // columnCount
+                "0.5cm"     // columnGap
+        );
+
+        return List.of(a4Style, defaultA4, customStyle);
+    }
 }
-
 ```
-
 ### 2. Text Style Definitions
 
 The `TextStyle` record, defined in the `de.kaiser.model.style package`, represents a reusable, named font style within the application. It encapsulates all the necessary attributes to describe a specific text appearance, such as for a headline or body text. Using these styles ensures a consistent look and feel across the application.
