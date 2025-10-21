@@ -15,41 +15,47 @@ The styling system is based on four central concepts, which are configured in `s
 
 ### 1. Layout Definitions
 
-This section defines the fundamental layout properties of pages within the document. It is divided into master styles for single pages (page-master-styles) and sequences that determine how these master pages are used (page-sequence-masters). Second is not implemented yet.
+This section defines the fundamental layout properties of pages within the document. It is divided into master styles for single pages (page-master-styles) and sequences that determine how these master pages are used (page-sequence-masters). Second is not implemented yet. Temporary only one page-master-style is setable for all pages.
 
 #### `PageMasterStyle` (`simple-page-master`)
 
-A `PageMasterStyle` defines the layout for a single page template. This includes its physical dimensions (like size and margins) and the space reserved for headers and footers.
+A `PageMasterStyle` defines the layout for a single page template. This includes its physical dimensions (like size, margins or columns) and the space reserved for headers and footers.
 
 #### JSON Example
 
 The following example shows how a list of `PageMasterStyle` objects might be defined in the `.json` configuration file:
 
+```json
 "page-master-styles": [
-  {
-    "name": "default-page",
-    "page-width": "210mm",
-    "page-height": "297mm",
-    "margin-top": "2cm",
-    "margin-bottom": "2cm",
-    "margin-left": "2.5cm",
-    "margin-right": "2.5cm",
-    "header-extent": "1cm",
-    "footer-extent": "1cm"
-  }
-]
+    {
+      "name": "main-content",
+      "page-height": "29.7cm",
+      "page-width": "21cm",
+      "margin-right": "1cm",
+      "margin-top": "1cm",
+      "margin-left": "2cm",
+      "margin-bottom": "2cm",
+      "column-count": "2",
+      "column-gap": "0.2cm",
+      "header-extent": "2cm",
+      "footer-extent": "9cm"
+    }
+  ]
+```
 
 #### Attribute Explanations
 
 * **name (String):** A unique identifier for the page master style.
 * **page-width (String):** The total width of the page. The value must include a unit (e.g., mm, cm, in).
 * **page-height (String):** The total height of the page. The value must include a unit.
-* **margin-top (String):** The size of the top margin.
-* **margin-bottom (String):** The size of the bottom margin.
-* **margin-left (String):** The size of the left margin.
-* **margin-right (String):** The size of the right margin.
-* **header-extent (String):** The amount of space reserved for the page header, measured from the top edge of the page.
-* **footer-extent (String):** The amount of space reserved for the page footer, measured from the bottom edge of the page.
+* **margin-top (String):** The size of the top margin. The value must include a unit (e.g., mm, cm, in).
+* **margin-bottom (String):** The size of the bottom margin. The value must include a unit (e.g., mm, cm, in).
+* **margin-left (String):** The size of the left margin. The value must include a unit (e.g., mm, cm, in).
+* **margin-right (String):** The size of the right margin. The value must include a unit (e.g., mm, cm, in).
+* **column-count (String):** Count of columns.
+* **column-gap (String):** Space between the defined columns. The value must include a unit (e.g., mm, cm, in).
+* **header-extent (String):** The amount of space reserved for the page header, measured from the top edge of the page. The value must include a unit (e.g., mm, cm, in).
+* **footer-extent (String):** The amount of space reserved for the page footer, measured from the bottom edge of the page. The value must include a unit (e.g., mm, cm, in).
 
 #### Java Example
 An example in Java is:
@@ -67,17 +73,20 @@ public class PageMasterCreator {
                 "2cm",
                 "2.5cm",
                 "2.5cm",
+                "2",
+                "0.5cm",
                 "1.5cm",
                 "1.5cm"
         );
      PageMasterStyle style2 = new PageMasterStyle(
                 "Standard Layout 2",
-                "29.7cm",
-                "21cm",
+                PageSize.A4_PORTRAIT
                 "2cm",
                 "2cm",
                 "2.5cm",
                 "2.5cm",
+                 "1",
+                 "0.5",
                 "1cm",
                 "1cm"
         );
