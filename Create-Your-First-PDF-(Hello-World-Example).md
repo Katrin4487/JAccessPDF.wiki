@@ -7,8 +7,8 @@ The quickest way to get started is by using the SimpleDocument API. This high-le
 The following example demonstrates how to create a new document, add a heading and a paragraph, and then finalize the document structure.
 
 ```java
-import de.kaiser.api.SimpleDocumentBuilder;
-import de.kaiser.api.SimpleDocument;
+import de.fkkaiser.api.SimpleDocumentBuilder;
+import de.fkkaiser.api.SimpleDocument;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
