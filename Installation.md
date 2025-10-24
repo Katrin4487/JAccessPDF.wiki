@@ -40,28 +40,19 @@ If you want to use the latest development builds, you can add the dependency dir
 
 ### Maven
 
-Add the repository distribution management to your `pom.xml`. You must replace YOUR_GITHUB_USERNAME and YOUR_REPOSITORY_NAME with your actual GitHub username and repository name.
+Add the GitHub Packages repository to your pom.xml's` <repositories>` section. This tells Maven where to find the package.
 
 ```xml
-<distributionManagement>
-   <repository>
-     <id>github</id>
-     <name>GitHub YOUR_GITHUB_USERNAME Apache Maven Packages</name>
-     <url>[https://maven.pkg.github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME](https://maven.pkg.github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME)</url>
-   </repository>
-</distributionManagement>
-
-<!-- Also add the repository to find dependencies -->
 <repositories>
     <repository>
         <id>github</id>
-        <name>GitHub YOUR_GITHUB_USERNAME Apache Maven Packages</name>
-        <url>[https://maven.pkg.github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME](https://maven.pkg.github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME)</url>
+        <name>GitHub Katrin4487 JAccessPDF Packages</name>
+        <url>[https://maven.pkg.github.com/Katrin4487/JAccessPDF](https://maven.pkg.github.com/Katrin4487/JAccessPDF)</url>
     </repository>
 </repositories>
 ```
 
-Add the dependency (note the version might be a -SNAPSHOT version):
+Add the dependency (note the version might be a `-SNAPSHOT` version):
 
 ```xml
 <dependency>
@@ -71,12 +62,17 @@ Add the dependency (note the version might be a -SNAPSHOT version):
 </dependency>
 ```
 
-**Authentication (Important!)**
+Authentication (Important!)
 
-GitHub Packages requires authentication. You must create a Personal Access Token (PAT) on GitHub with the read:packages scope.
+GitHub Packages requires you (the user) to authenticate.
 
-Then, add a <server> entry to your local ~/.m2/settings.xml file:
+Create a Personal Access Token (PAT) on GitHub with the read:packages scope.
 
+Add a <server> entry to your local `~/.m2/settings.xml` file.
+
+Replace `YOUR_GITHUB_USERNAME` with your own GitHub username and `YOUR_PERSONAL_ACCESS_TOKEN` with your new token.
+
+```xml
 <settings>
   <servers>
     <server>
@@ -86,7 +82,7 @@ Then, add a <server> entry to your local ~/.m2/settings.xml file:
     </server>
   </servers>
 </settings>
-
+```
 
 # Configure Logging (SLF4J)
 
