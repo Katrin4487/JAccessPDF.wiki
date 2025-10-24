@@ -7,6 +7,7 @@ The quickest way to get started is by using the SimpleDocument API. This high-le
 The following example demonstrates how to create a new document, add a heading and a paragraph, and then finalize the document structure.
 
 ```java
+import de.kaiser.api.SimpleDocumentBuilder;
 import de.kaiser.api.SimpleDocument;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -21,9 +22,9 @@ public class HelloWorldPdf {
     public static void main(String[] args) {
         try {
             // 1. Create and build the document
-            // SimpleDocument provides a fluent API for quick PDF generation.
+            // SimpleDocumentBuilder and SimpleDocument provides a fluent API for quick PDF generation.
             // The string "My First Document" is used for the document's title metadata.
-            SimpleDocument doc = SimpleDocument.create("My First Document")
+            SimpleDocument doc= SimpleDocumentBuilder.create("My First Document")
                     .addHeading("My Simple PDF")      // Adds a top-level heading
                     .addParagraph("Hello World!")   // Adds a standard paragraph
                     .build();
