@@ -2,7 +2,7 @@
 
 ### First Steps
 * **[Installation](Installation)**
-* **[Create Your First PDF (Hello World)](first-page-example)**
+* **[Create Your First PDF (Hello World)](create-first-pdf)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
