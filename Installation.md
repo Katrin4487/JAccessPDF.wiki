@@ -105,7 +105,7 @@ If your project doesn't have one, we recommend adding Logback:
 </dependency>
 
 
-4. Next Steps
+# Next Steps
 
 Once the library is added to your project, you are ready to create your first document.
 
