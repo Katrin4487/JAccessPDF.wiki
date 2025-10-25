@@ -37,3 +37,18 @@ import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
 
 // ...
 ```
+
+Das obige Beispiel setzt **keinen alternative Text für das Bild** sondern setzt dieses Attribut auf einen leeren String. Dies hat zur Folge, dass das Bild von Screenreadern als "dekoratives Element" ohne inhaltlichen Wert interpretiert wird.
+Wenn diese Interpretation nicht zutrifft, **muss** ein Alternativtext gesetzt werden. Die funktioniert wie folgt:
+
+
+//...
+
+  SimpleDocumentBuilder.create("My Image Example")
+                .addHeading("Default Image")
+                .addImage("images/logo.png", "This descripes the image (alt text).") //path should be in resources/images/logo.png if the default provider is in use
+                .build()
+                .saveAs("my-image-example.pdf");
+
+// ...
+```
