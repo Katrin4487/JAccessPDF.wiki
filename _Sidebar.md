@@ -3,6 +3,7 @@
 ### First Steps
 * **[Installation](Installation)**
 * **[Create Your First PDF (Hello World)](create-first-pdf)**
+* **[Adding Lists, Tables and Images](adding-lists-tables-images)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
