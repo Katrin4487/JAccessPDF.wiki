@@ -25,9 +25,15 @@ import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
 Ein einfaches, zentriertes Bild kann wie folgt eingepflegt werden:
 
 ```java
+import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+
+//...
+
   SimpleDocumentBuilder.create("My Image Example")
                 .addHeading("Default Image")
                 .addImage("images/logo.png") //path should be in resources/images/logo.png if the default provider is in use
                 .build()
                 .saveAs("my-image-example.pdf");
+
+// ...
 ```
