@@ -42,6 +42,9 @@ Das obige Beispiel setzt **keinen alternative Text für das Bild** sondern setzt
 Wenn diese Interpretation nicht zutrifft, **muss** ein Alternativtext gesetzt werden. Die funktioniert wie folgt:
 
 
+```java
+import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+
 //...
 
   SimpleDocumentBuilder.create("My Image Example")
