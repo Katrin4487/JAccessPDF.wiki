@@ -4,7 +4,7 @@ The SimpleDocumentLayer intentionally provides limited customization. For more c
 
 # Adding Lists
 
-You can add unordered (bullet point) and ordered (numbered) lists. The SimpleDocumentLayer automatically handles the correct semantic tagging (<L>, <LI>, etc.) for accessibility.
+You can add unordered (bullet point) and ordered (numbered) lists. The SimpleDocumentLayer automatically handles the correct semantic tagging (`<L>`, `<LI>`, etc.) for accessibility.
 
 ```java
 import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
