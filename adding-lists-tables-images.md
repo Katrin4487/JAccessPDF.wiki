@@ -1,57 +1,104 @@
-In diesem Abschnitt wird erklärt, wie Listen, Tabellen und Bilder bei Nutzung des SimpleDocumentLayers eingefügt werden.
-Der SimpleDocumentLayer hat in allen Fällen einen nur eingeschränkten Gestaltungsspielraum. Für komplexere Layouts solltest du das Core-Model der Bibliothek nutzen.
+This section explains how to add lists, tables, and images using the SimpleDocumentLayer.
 
-# Listen hinzufügen
-Es ist möglich unsortierte Listen (mit Bullet-Points) und sortierte Listen (nummeriert) einzufügen:
+The SimpleDocumentLayer intentionally provides limited customization. For more complex layouts or full control over styling (e.g., custom table cell borders, specific list markers), you must use the library's Core Model.
+
+# Adding Lists
+
+You can add unordered (bullet point) and ordered (numbered) lists. The SimpleDocumentLayer automatically handles the correct semantic tagging (<L>, <LI>, etc.) for accessibility.
 
 ```java
 import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+import java.util.List;
 
 // ...
 
- SimpleDocumentBuilder.create("My Simple List Example")
-                .addHeading("Lists")
-                .addHeading("Unsorted List (with bullet points)")
-                .addUnorderedList(List.of("ListItem1","ListItem 2","ListItem3"))
-                .addHeading("Sorted List (with numeric counter)")
-                .addOrderedList(List.of("ListItem1","ListItem2","ListItem3"))
-                .build()
-                .saveAs("my-simple-list-example.pdf");
-
-// ...
+SimpleDocumentBuilder.create("My Simple List Example")
+        .addHeading("Lists in the Simple Layer")
+        .addHeading("Unsorted List (with bullet points)", 2)
+        .addUnorderedList(List.of("List Item 1", "List Item 2", "List Item 3"))
+        .addHeading("Ordered List (with numeric counter)", 2)
+        .addOrderedList(List.of("First Item", "Second Item", "Third Item"))
+        .build()
+        .saveAs("my-simple-list-example.pdf");
 ```
 
-# Bilder hinzufügen
-Ein einfaches, zentriertes Bild kann wie folgt eingepflegt werden:
+# Adding Images
+
+You can add images as either decorative (skipped by screen readers) or informative (read aloud by screen readers) using the addImage method.
 
 ```java
 import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
 
 //...
 
-  SimpleDocumentBuilder.create("My Image Example")
-                .addHeading("Default Image")
-                .addImage("images/logo.png") //path should be in resources/images/logo.png if the default provider is in use
-                .build()
-                .saveAs("my-image-example.pdf");
+SimpleDocumentBuilder.create("My Image Example")
+        .addHeading("Images")
+        
+        // 1. Add a DECORATIVE image (no alt text)
+        // This is for images that provide no content, just style.
+        .addHeading("Decorative Image", 2)
+        .addImage("logo.png") // Assumes "logo.png" is in "resources/images/"
 
-// ...
+        // 2. Add an INFORMATIVE image (with alt text)
+        // This is critical for PDF/UA compliance.
+        .addHeading("Informative Image", 2)
+        .addImage("diagram.png", "A chart showing company growth.")
+        
+        .build()
+        .saveAs("my-image-example.pdf");
 ```
 
-Das obige Beispiel setzt **keinen alternative Text für das Bild** sondern setzt dieses Attribut auf einen leeren String. Dies hat zur Folge, dass das Bild von Screenreadern als "dekoratives Element" ohne inhaltlichen Wert interpretiert wird.
-Wenn diese Interpretation nicht zutrifft, **muss** ein Alternativtext gesetzt werden. Die funktioniert wie folgt:
 
+## A Note on Accessibility (Alt Text)
+
+This is a critical topic for PDF/UA compliance. The SimpleDocumentLayer provides two methods for handling images:
+
+`addImage(String path)`
+This method inserts the image as decorative. It automatically sets an empty alt text (""), which causes screen readers to skip it. This is the correct behavior for images that do not provide meaningful content.
+
+`addImage(String path, String altText)`
+This method inserts the image as informative. The altText string you provide will be read aloud by screen readers. You must use this method for any image that conveys meaning (e.g., a chart, a diagram, or a photo).
+
+# Adding Tables
+
+To create tables, use the SimpleTable and SimpleTableCell helper classes. This structure allows you to build a table and then pass the final SimpleTable object to the builder.
+
+This approach keeps the SimpleDocumentBuilder clean while still allowing for complex table structures, such as cells containing paragraphs or lists.
 
 ```java
 import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+import de.fkkaiser.api.simplelayer.SimpleTable;
+import de.fkkaiser.api.simplelayer.SimpleTableCell;
 
 //...
 
-  SimpleDocumentBuilder.create("My Image Example")
-                .addHeading("Default Image")
-                .addImage("images/logo.png", "This descripes the image (alt text).") //path should be in resources/images/logo.png if the default provider is in use
-                .build()
-                .saveAs("my-image-example.pdf");
+// 1. Define the table structure
+SimpleTable table = new SimpleTable()
+        // Define column widths (required for layout)
+        .setColumns("50%", "50%") 
+        
+        // Add a header row
+        .addHeaderRow("Header 1", "Header 2")
+        
+        // Add a simple body row
+        .addBodyRow("Cell 1", "Cell 2")
+        
+        // Add a complex body row (cells can contain other elements)
+        .addBodyRow(
+                SimpleTableCell.of("Complex Cell")
+                               .addParagraph("More text..."),
+                SimpleTableCell.of("Cell 4")
+        )
+        
+        // Add a row where one cell spans the entire table width
+        .addBodyRow(
+                SimpleTableCell.of("Spanned Cell").withColspan(2)
+        );
 
-// ...
+// 2. Add the table to the document
+SimpleDocumentBuilder.create("Table Example")
+        .addHeading("My First Table")
+        .addTable(table)
+        .build()
+        .saveAs("my-table-example.pdf");
 ```
