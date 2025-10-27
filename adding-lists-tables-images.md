@@ -102,3 +102,14 @@ SimpleDocumentBuilder.create("Table Example")
         .build()
         .saveAs("my-table-example.pdf");
 ```
+## SimpleTable Details
+
+The SimpleTable helper provides a fluent API to build your table step-by-step. Here are the key methods:
+
+* `setColumns(String... widths)`: This is a mandatory step. You must define the widths for each column. You can use percentages ("50%"), points ("75pt"), or other standard units (e.g., "5cm").
+* `addHeaderRow(String... cellContents)`: Adds a row to the table's header (<thead>). This is a shortcut for creating simple text-only cells.
+* `addBodyRow(String... cellContents)`: Adds a row to the table's body (<tbody>). This is also a shortcut for simple text-only cells.
+* `addBodyRow(SimpleTableCell... cells)`: This is the "advanced" method for adding a body row. It allows you to pass one or more SimpleTableCell objects.
+* `SimpleTableCell.of(String text)`: Creates a new cell that contains a single, simple paragraph of text.
+*` cell.withColspan(int count)` / `cell.withRowspan(int count)`: (Assuming withRowspan is available) Allows the cell to span multiple columns or rows.
+* `cell.addParagraph(String text)` / `cell.addUnorderedList(...)`: The most powerful feature. A SimpleTableCell is a mini-document and can contain other simple elements like paragraphs, lists, or even images.
