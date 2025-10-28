@@ -8,6 +8,7 @@
 ### Using the Core Model
 * **[Hello World](Hello-World)**
 * **[Resource Management (EResourceProvider)](resource-managment)** 
+* **[Font Management](font-management)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
