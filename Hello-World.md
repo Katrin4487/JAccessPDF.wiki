@@ -21,10 +21,10 @@ The following Code shows a  complete, self-contained example of how to use the "
 
             // 2. Define Fonts (Required for PDF/UA)
             // Use the builder for a clean definition
-            FontFamilyList fontFamilyList = FontFamilyList.builder()
-                    .addNewFontFamily(FONT_FAMILY_OPEN_SANS)
-                    .addNewFont("fonts/OpenSans-Regular.ttf", FontVariants.NORMAL.fontStyleValue(), DefaultFontStyles.NORMAL.fontWeight())
-                    .addNewFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), DefaultFontStyles.BOLD.fontWeight())
+             FontFamilyList fontFamilyList = FontFamilyList.builder()
+                    .addFontFamily(FONT_FAMILY_OPEN_SANS)
+                    .addFont("fonts/OpenSans-Regular.ttf", FontVariants.REGULAR.fontStyleValue(), FontVariants.REGULAR.fontWeight())
+                    .addFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), FontVariants.BOLD.fontWeight())
                     .endFontFamily()
                     .build();
 
