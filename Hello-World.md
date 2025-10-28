@@ -1,0 +1,93 @@
+The following Code shows a  complete, self-contained example of how to use the "Core Model" layer to create a PDF with full programmatic control:
+
+```java
+ // Define constants for style and font names to avoid typos
+    private static final String FONT_FAMILY_OPEN_SANS = "Open Sans";
+    private static final String PAGE_MASTER_NAME = "simple-a4-portrait";
+
+    private static final String STYLE_TEXT_DEFAULT = "text-default";
+    private static final String STYLE_TEXT_H1 = "text-h1";
+
+    private static final String STYLE_ELEMENT_DEFAULT = "para-default";
+    private static final String STYLE_ELEMENT_H1 = "h1-default";
+
+
+    public static void main(String[] args) {
+        try {
+            // 1. Define Resource Provider
+            // We recommend using Constructor Injection for the Facade
+            EResourceProvider provider = new EClasspathResourceProvider();
+            PdfGenerationFacade facade = new PdfGenerationFacade(provider);
+
+            // 2. Define Fonts (Required for PDF/UA)
+            // Use the builder for a clean definition
+            FontFamilyList fontFamilyList = FontFamilyList.builder()
+                    .addNewFontFamily(FONT_FAMILY_OPEN_SANS)
+                    .addNewFont("fonts/OpenSans-Regular.ttf", DefaultFontStyles.NORMAL.fontStyleValue(), DefaultFontStyles.NORMAL.fontWeight())
+                    .addNewFont("fonts/OpenSans-Bold.ttf", DefaultFontStyles.BOLD.fontStyleValue(), DefaultFontStyles.BOLD.fontWeight())
+                    .endFontFamily()
+                    .build();
+
+            // 3. Define Styles
+            // We use the TextStyleFactory for easier, more readable style creation
+            TextStyle.TextStyleFactory styleFactory = new TextStyle.TextStyleFactory(FONT_FAMILY_OPEN_SANS);
+
+            TextStyle textDefault = styleFactory.normal(STYLE_TEXT_DEFAULT,12);
+            TextStyle textHeading = styleFactory.bold(STYLE_TEXT_H1, 24);
+
+            // Page Style (A4 Portrait with default margins)
+            // We create a style with the *same name* as the PageSequence builder expects
+            PageMasterStyle pageStyle = new PageMasterStyle(PAGE_MASTER_NAME);
+            // You could customize it further here, e.g.:
+            // pageStyle.setMargin("3cm");
+
+            // Element Styles (linking text styles to paragraphs/headlines)
+            // Use the static helper methods for cleaner code
+            ElementStyle elementPara = ElementStyle.forParagraph(STYLE_ELEMENT_DEFAULT, textDefault);
+            ElementStyle elementHeading = ElementStyle.forHeadline(STYLE_ELEMENT_H1, textHeading);
+
+            // Build the StyleSheet
+            StyleSheet styleSheet = StyleSheet.builder()
+                    .addTextStyle(textDefault)
+                    .addTextStyle(textHeading)
+                    .addElementStyle(elementPara)
+                    .addElementStyle(elementHeading)
+                    .addPageMasterStyle(pageStyle)
+                    .build();
+
+            // 4. Define Content and Structure
+            // Metadata (Title is required for PDF/UA)
+            Metadata metadata = new Metadata("My Core Model PDF");
+            metadata.setLanguage("en-US");
+
+            // Content
+            Headline heading = new Headline(STYLE_ELEMENT_H1, "My Core Model PDF", 1);
+            Paragraph paragraph = new Paragraph(STYLE_ELEMENT_DEFAULT, "Hello World! This text uses " + FONT_FAMILY_OPEN_SANS + ".");
+
+            ContentArea bodyContent = new ContentArea(List.of(heading, paragraph));
+
+            // Page Sequence (refers to the PageMasterStyle by name)
+            PageSequence sequence = PageSequence.builder(PAGE_MASTER_NAME)
+                    .body(bodyContent)
+                    .build();
+
+            // The final Document (using the Document builder)
+            Document document = Document.builder(metadata)
+                    .addPageSequence(sequence)
+                    .build();
+
+            // 5. Generate the PDF
+            // Note: We don't pass the provider here anymore, as it's in the facade
+            ByteArrayOutputStream stream = facade.generatePDF(document, styleSheet, fontFamilyList);
+
+            // 6. Save the file
+            Path outputPath = Paths.get("my-core-model-example.pdf");
+            Files.write(outputPath, stream.toByteArray());
+
+            System.out.println("Successfully generated PDF: " + outputPath.toAbsolutePath());
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+```
