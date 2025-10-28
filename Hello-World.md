@@ -23,8 +23,8 @@ The following Code shows a  complete, self-contained example of how to use the "
             // Use the builder for a clean definition
             FontFamilyList fontFamilyList = FontFamilyList.builder()
                     .addNewFontFamily(FONT_FAMILY_OPEN_SANS)
-                    .addNewFont("fonts/OpenSans-Regular.ttf", DefaultFontStyles.NORMAL.fontStyleValue(), DefaultFontStyles.NORMAL.fontWeight())
-                    .addNewFont("fonts/OpenSans-Bold.ttf", DefaultFontStyles.BOLD.fontStyleValue(), DefaultFontStyles.BOLD.fontWeight())
+                    .addNewFont("fonts/OpenSans-Regular.ttf", FontVariants.NORMAL.fontStyleValue(), DefaultFontStyles.NORMAL.fontWeight())
+                    .addNewFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), DefaultFontStyles.BOLD.fontWeight())
                     .endFontFamily()
                     .build();
 
