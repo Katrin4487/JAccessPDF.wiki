@@ -1,9 +1,12 @@
 **[Home](Home)**
 
-### First Steps
+### First Steps 
 * **[Installation](Installation)**
 * **[Create Your First PDF (Hello World)](create-first-pdf)**
-* **[Adding Lists, Tables and Images](adding-lists-tables-images)**
+* **[Adding Lists, Tables and Images with the SimpleDocument Layer](adding-lists-tables-images)**
+
+### Using the Core Model
+* **[Hello World](Hello-Worl)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
