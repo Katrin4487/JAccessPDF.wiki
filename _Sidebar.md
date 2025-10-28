@@ -6,7 +6,7 @@
 * **[Adding Lists, Tables and Images with the SimpleDocument Layer](adding-lists-tables-images)**
 
 ### Using the Core Model
-* **[Hello World](Hello-Worl)**
+* **[Hello World](Hello-World)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
