@@ -9,6 +9,7 @@
 * **[Hello World](Hello-World)**
 * **[Resource Management (EResourceProvider)](resource-managment)** 
 * **[Font Configuration](font-management)**
+* **[Defining Text Styles](text-styles)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
