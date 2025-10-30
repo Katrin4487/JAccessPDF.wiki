@@ -10,6 +10,7 @@
 * **[Resource Management (EResourceProvider)](resource-managment)** 
 * **[Font Configuration](font-management)**
 * **[Defining Text Styles](text-styles)**
+* **[Definint Element Style](element-styles)**
 
 ### Creating PDFs
 * **[Fonts](Fonts)**
