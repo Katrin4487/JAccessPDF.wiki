@@ -2,6 +2,8 @@ This library is designed with a modular structure, offering different API layers
 
 The quickest way to get started is by using the SimpleDocument API. This high-level layer abstracts away most of the complexity, allowing you to create a document in just a few lines.
 
+If you are looking for a way to create more complex documents we recommend to use the core model layer.
+
 # Create and Build the Document
 
 The following example demonstrates how to create a new document, add a heading and a paragraph, and then finalize the document structure.
