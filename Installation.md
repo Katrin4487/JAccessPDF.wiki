@@ -105,4 +105,4 @@ If your project doesn't have one, we recommend adding Logback:
 
 Once the library is added to your project, you are ready to create your first document.
 
-Head over to the [Creating Your First PDF (Hello World)](https://github.com/Katrin4487/JAccessPDF/wiki/Installation) guide.
+Head over to the [Creating Your First PDF (Hello World)](https://github.com/Katrin4487/JAccessPDF/wiki/create-first-pdf) guide.
