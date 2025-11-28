@@ -103,18 +103,35 @@ PdfGenerationFacade facade = new PdfGenerationFacade(provider);
 
 To use the `PdfGenerationFacade`, you need to create an `EResourceProvider` instance first. This is necessary because Apache FOP requires absolute paths to load resources like fonts and images, but absolute paths are problematic in complex frameworks, JAR files, or web server environments. The `EResourceProvider` solves this by helping locate resources correctly in any context.
 
-For simple Maven projects, you can use the `EClasspathResourceProvider`, which works seamlessly when your resources are organized in the standard `resources` folder with subfolders like `fonts` and `images`. For more details, see the [EResourceProvider documentation](https://github.com/Katrin4487/JAccessPDF/wiki/EResourceProvider).
+For simple Maven projects, you can use the `EClasspathResourceProvider`, which works seamlessly when your resources are organized in the standard `resources` folder with subfolders like `fonts` and `images`. For more details, see the [Resource Management](https://github.com/Katrin4487/JAccessPDF/wiki/resource-managment).
 
 Once you've created your `EResourceProvider` instance, inject it into the `PdfGenerationFacade` constructor. This facade will be your main entry point for generating PDF files. We recommend using constructor injection for better testability and to follow dependency injection best practices.
 
-### Step 2: Defining Fonts
+### Step 2: Define Fonts
 ```java
 // 2. Define Fonts (Required for PDF/UA)
-            // Use the builder for a clean definition
-             FontFamilyList fontFamilyList = FontFamilyList.builder()
-                    .addFontFamily(FONT_FAMILY_OPEN_SANS)
-                    .addFont("fonts/OpenSans-Regular.ttf", FontVariants.REGULAR.fontStyleValue(), FontVariants.REGULAR.fontWeight())
-                    .addFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), FontVariants.BOLD.fontWeight())
-                    .endFontFamily()
-                    .build();
+FontFamilyList fontFamilyList = FontFamilyList.builder()
+    .addFontFamily(FONT_FAMILY_OPEN_SANS)
+    .addFont("fonts/OpenSans-Regular.ttf", FontVariants.REGULAR.fontStyleValue(), FontVariants.REGULAR.fontWeight())
+    .addFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), FontVariants.BOLD.fontWeight())
+    .endFontFamily()
+    .build();
 ```
+
+PDF/UA compliance requires embedded fonts. The framework uses a three-level hierarchy to manage fonts:
+
+1. **`FontType`**: Represents a single font file (`.ttf`) with its style (normal, italic) and weight (400, 700, etc.)
+2. **`FontFamily`**: Groups multiple `FontType` objects under one family name (e.g., "Open Sans")
+3. **`FontFamilyList`**: Contains all font families available in your document
+
+**Using the Builder Pattern:**
+
+The builder chain simplifies font definition:
+- `addFontFamily("familyName")` starts a new font family (use this name later in your styles)
+- `addFont(path, style, weight)` adds font variants to the current family
+- `endFontFamily()` marks the end of a family definition (optional if you're done)
+- `build()` creates the final `FontFamilyList`
+
+The paths are relative to your `EResourceProvider` configuration. Only fonts registered in the `FontFamilyList` can be used in the PDF document.
+
+For more details, see [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/FontManagement).
