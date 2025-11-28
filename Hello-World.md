@@ -109,8 +109,9 @@ Once you've created your `EResourceProvider` instance, inject it into the `PdfGe
 
 Before you can create your PDFDocument you have to create:
 
-1. a `FontFamilyList`: explained in Step 1
-2. a `StyleSheet`: explained in Step 2
+1. a `FontFamilyList`: explained in Step 2
+2. a `StyleSheet`: explained in Step 3
+3- a `Document`: explained in Step 4
 
 
 ### Step 2: Define Fonts
@@ -197,3 +198,58 @@ The `StyleSheet` builder collects all styles:
 - `build()` - creates the final `StyleSheet`
 
 For more information, see [Manage StyleSheet](https://github.com/Katrin4487/JAccessPDF/wiki/StyleSheet).
+
+### Step 4: Create Document and Structure
+```java
+// 4. Define Content and Structure
+// Metadata (Title is required for PDF/UA)
+Metadata metadata = new Metadata("My Core Model PDF");
+metadata.setLanguage("en-US");
+
+// Content
+Headline heading = new Headline(STYLE_ELEMENT_H1, "My Core Model PDF", 1);
+Paragraph paragraph = new Paragraph(STYLE_ELEMENT_DEFAULT, "Hello World! This text uses " + FONT_FAMILY_OPEN_SANS + ".");
+ContentArea bodyContent = new ContentArea(List.of(heading, paragraph));
+
+// Page Sequence (refers to the PageMasterStyle by name)
+PageSequence sequence = PageSequence.builder(PAGE_MASTER_NAME)
+    .body(bodyContent)
+    .build();
+
+// The final Document (using the Document builder)
+Document document = Document.builder(metadata)
+    .addPageSequence(sequence)
+    .build();
+```
+
+Now it's time to define the actual content of your PDF. The document structure follows this hierarchy:
+
+**Document Structure:**
+
+1. **Metadata** - Required document information
+   - Title and language are mandatory for PDF/UA compliance
+   - Example: `new Metadata("Title").setLanguage("en-US")`
+   - Note: This library only generates BFSG-compliant PDFs
+
+2. **PageSequence** - One or more pages that belong together
+   - References a `PageMasterStyle` by name
+   - Can contain body, header, and footer content
+   - All sequences in a document can use the same or different page styles
+   - Header and footer elements are automatically marked as artifacts
+
+3. **ContentArea** - Container for page content
+   - Holds the actual elements (headlines, paragraphs, lists, etc.)
+   - Separate `ContentArea` objects for body, header, and footer
+   - Elements reference `ElementStyle` names defined earlier
+
+**Building the Document:**
+
+Use the builder pattern to assemble your document:
+```java
+Document document = Document.builder(metadata)
+    .addPageSequence(sequence1)
+    .addPageSequence(sequence2)  // optional: multiple sequences
+    .build();
+```
+
+Each element (like `Headline` or `Paragraph`) references the style name you defined in Step 3, creating the connection between content and formatting.
