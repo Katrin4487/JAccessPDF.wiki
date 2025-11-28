@@ -91,3 +91,30 @@ The following Code shows a  complete, self-contained example of how to use the "
         }
     }
 ```
+
+## Step-by-Step Explanation
+
+### Step 1: Initialize the Resource Provider and Facade
+```java
+// 1. Define Resource Provider
+EResourceProvider provider = new EClasspathResourceProvider();
+PdfGenerationFacade facade = new PdfGenerationFacade(provider);
+```
+
+To use the `PdfGenerationFacade`, you need to create an `EResourceProvider` instance first. This is necessary because Apache FOP requires absolute paths to load resources like fonts and images, but absolute paths are problematic in complex frameworks, JAR files, or web server environments. The `EResourceProvider` solves this by helping locate resources correctly in any context.
+
+For simple Maven projects, you can use the `EClasspathResourceProvider`, which works seamlessly when your resources are organized in the standard `resources` folder with subfolders like `fonts` and `images`. For more details, see the [EResourceProvider documentation](https://github.com/Katrin4487/JAccessPDF/wiki/EResourceProvider).
+
+Once you've created your `EResourceProvider` instance, inject it into the `PdfGenerationFacade` constructor. This facade will be your main entry point for generating PDF files. We recommend using constructor injection for better testability and to follow dependency injection best practices.
+
+### Step 2: Defining Fonts
+```java
+// 2. Define Fonts (Required for PDF/UA)
+            // Use the builder for a clean definition
+             FontFamilyList fontFamilyList = FontFamilyList.builder()
+                    .addFontFamily(FONT_FAMILY_OPEN_SANS)
+                    .addFont("fonts/OpenSans-Regular.ttf", FontVariants.REGULAR.fontStyleValue(), FontVariants.REGULAR.fontWeight())
+                    .addFont("fonts/OpenSans-Bold.ttf", FontVariants.BOLD.fontStyleValue(), FontVariants.BOLD.fontWeight())
+                    .endFontFamily()
+                    .build();
+```
