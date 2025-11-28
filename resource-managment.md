@@ -1,69 +1,69 @@
-This library uses a flexible architecture to load resources like fonts and images. This is necessary because Apache FOP's default resource loading can be complex and unreliable, especially when loading from JAR files or custom application structures (like WebObjects).
+# Resource Management (EResourceProvider)
 
-To solve this, the library provides a central interface: `EResourceProvider`.
+## Introduction
 
-The entire resource loading system is built on three components:
+Apache FOP requires absolute paths to load resources like fonts and images, which creates problems in modern Java applications:
+- Resources packaged in JAR files are not accessible via file paths
+- Web applications and cloud deployments use different resource locations
+- Multi-tenant systems need tenant-specific resources
 
-`EResourceProvider` (The Interface): The core abstraction. This is the "contract" that defines how to load a resource from a given path (e.g., `"fonts/OpenSans.ttf"`).
+This library solves these challenges with the `EResourceProvider` interface, giving you full control over resource loading.
 
-`EClasspathResourceProvider` (The Default): The default implementation of the interface. It loads resources from the Java Classpath (e.g., `src/main/resources` in a Maven project).
+## The Core Components
 
-The FOP Resolvers (The "Glue"): The `EFopResourceResolver` and `EFopURIResolver` are internal classes. You do not need to use them directly. They are configured by the `PdfGenerationFacade` to "tell" Apache FOP to use your provided EResourceProvider for all resource requests.
+The resource system consists of three parts:
 
-# The `EResourceProvider` Interface
+1. **`EResourceProvider`** (Interface) - Defines how to load a resource from a path
+2. **`EClasspathResourceProvider`** (Default Implementation) - Loads resources from the Java classpath
+3. **FOP Resolvers** (Internal) - You don't use these directly; they integrate your provider with Apache FOP
 
-This is the heart of the resource system. It has only one method:
-
+## The EResourceProvider Interface
 ```java
 public interface EResourceProvider {
     /**
-     * Loads a resource by its name/path.
-     * @param name The name of the resource (e.g., "fonts/Roboto-Regular.ttf").
-     * @return A URL to the resource, or null if not found.
+     * Loads a resource by its path.
+     * @param name The resource path (e.g., "fonts/Roboto-Regular.ttf")
+     * @return A URL to the resource, or null if not found
      * @throws IOException
      */
     URL getResource(String name) throws IOException;
 }
 ```
 
-By passing an implementation of this interface to the `PdfGenerationFacade` constructor, you take full control over where the library searches for fonts and images.
+## Default Usage: EClasspathResourceProvider
 
-# Default Usage (`EClasspathResourceProvider`)
+For standard Maven/Gradle projects, use the provided default implementation:
+```java
+EResourceProvider provider = new EClasspathResourceProvider();
+PdfGenerationFacade facade = new PdfGenerationFacade(provider);
+```
 
-For most standard Java/Maven projects, you don't need to do anything special. The library provides `EClasspathResourceProvider` as the default.
-
-It loads all resources from the classpath root (e.g., `src/main/resources`).
-
-Example:
-If your project structure is:
-
+**Project Structure:**
+```
 src/main/resources/
 ├── fonts/
 │   └── OpenSans-Regular.ttf
 └── images/
     └── logo.png
-
-
-You would initialize the facade like this:
-
-```java
-// EClasspathResourceProvider is the default implementation
-EResourceProvider provider = new EClasspathResourceProvider();
-PdfGenerationFacade facade = new PdfGenerationFacade(provider);
-
-// The provider can now find these files:
-// provider.getResource("fonts/OpenSans-Regular.ttf") -> (finds the font)
-// provider.getResource("images/logo.png")           -> (finds the image)
 ```
 
-# Advanced Usage (Creating a Custom Provider)
+The provider automatically finds:
+- `fonts/OpenSans-Regular.ttf`
+- `images/logo.png`
 
-This is the "power-user" feature, ideal for environments where resources are not on the classpath (e.g., WebObjects, file systems, databases).
+## When to Create a Custom Provider
 
-If your application (e.g., a WebObject project) serves resources from a specific directory like WebApp/Contents/Resources/, you can easily create your own provider.
+Consider implementing your own `EResourceProvider` when:
 
-## Step 1: Implement the interface
+- **Cloud Storage**: Resources stored in AWS S3, Azure Blob, or Google Cloud Storage
+- **Database**: Fonts and images stored as BLOBs in a database
+- **Multi-tenant Systems**: Each tenant has their own set of fonts and logos
+- **External File System**: Resources in a specific directory structure outside your application
+- **Hot Reload**: Resources that can be updated at runtime without redeployment
 
+## Example: Custom Provider for External File System
+
+Here's a practical example for loading resources from a configurable directory:
 ```java
 import de.fkkaiser.api.EResourceProvider;
 import java.io.File;
@@ -71,74 +71,107 @@ import java.io.IOException;
 import java.net.URL;
 
 /**
- * A custom provider that loads resources from a specific
- * "web-resources" directory on the file system.
+ * Loads resources from a specific directory on the file system.
+ * Useful for applications that need resources outside the JAR.
  */
-public class WebObjectResourceProvider implements EResourceProvider {
+public class FileSystemResourceProvider implements EResourceProvider {
 
     private final File resourceBaseDir;
 
-    public WebObjectResourceProvider(String basePath) {
+    public FileSystemResourceProvider(String basePath) {
         this.resourceBaseDir = new File(basePath);
-        if (!this.resourceBaseDir.isDirectory()) {
-            throw new IllegalArgumentException("Base path is not a valid directory: " + basePath);
+        if (!resourceBaseDir.isDirectory()) {
+            throw new IllegalArgumentException("Not a valid directory: " + basePath);
         }
     }
 
     @Override
     public URL getResource(String name) throws IOException {
-        // Ensure the path is relative and safe
-        String safeName = name.replace("..", "").replaceAll("^[\\\\/]", "");
+        // Sanitize path to prevent directory traversal attacks
+        String safeName = name.replace("..", "").replaceAll("^[\\\\/]+", "");
         File resourceFile = new File(resourceBaseDir, safeName);
 
         if (resourceFile.exists() && resourceFile.isFile()) {
-            // Convert the file path to a URL
             return resourceFile.toURI().toURL();
         }
         
-        System.err.println("WebObjectResourceProvider: Could not find resource: " + resourceFile.getAbsolutePath());
+        System.err.println("Resource not found: " + resourceFile.getAbsolutePath());
         return null;
     }
 }
 ```
 
-## Step 2: Use your custom provider
-
-You simply pass your new provider to the `PdfGenerationFacade` constructor. The rest of your code (Core Model, SimpleDocumentLayer) remains unchanged.
-
+**Usage:**
 ```java
-// Define the path to your web resources
-String myResourcePath = "/Path/To/Your/WebApp/Contents/Resources/";
+// Point to your external resource directory
+String resourcePath = "/var/app/pdf-resources/";
+EResourceProvider provider = new FileSystemResourceProvider(resourcePath);
 
-// Use your custom provider
-EResourceProvider myProvider = new WebObjectResourceProvider(myResourcePath);
+// Use it with the facade
+PdfGenerationFacade facade = new PdfGenerationFacade(provider);
 
-// The facade now uses YOUR logic to load fonts and images
-PdfGenerationFacade facade = new PdfGenerationFacade(myProvider);
-
-// ... (all your document generation code) ...
-// facade.generatePDF(...);
+// All resource loading now uses your custom logic
+ByteArrayOutputStream pdf = facade.generatePDF(document, styleSheet, fontFamilyList);
 ```
 
-## 4. Relationship to InternalAddresses (Core & JSON Layers)
+## Understanding InternalAddresses
 
-It is important to understand the difference between the `EResourceProvider` and the `InternalAddresses` object (used in the Core Model and JSON Layer).
+When using the **Core Model** or **JSON Layer**, you'll encounter the `InternalAddresses` concept. This is **separate** from `EResourceProvider` but works together with it.
 
-`EResourceProvider` (The "Loader"): This is the low-level mechanism. It answers the question: "Given the full path fonts/OpenSans.ttf, how do I load it?"
+### What are InternalAddresses?
 
-`InternalAddresses` (The "Prefix"): This is a high-level convenience feature for the Core and JSON layers. It answers the question: "What is the base folder for all my fonts?" (e.g., "fonts/").
+`InternalAddresses` define **base paths** (prefixes) for different resource types in your document:
+```java
+InternalAddresses addresses = InternalAddresses.builder()
+    .fontDictionary("fonts/")
+    .imageDictionary("images/")
+    .build();
+```
 
-How They Work Together (Core/JSON Layer):
+### How They Work Together
 
-Your `Document` (Core Model) defines `InternalAddresses` (e.g., imageDictionary = "images/").
+1. **You define** `InternalAddresses` with base paths
+2. **You reference** resources with relative names: `new BlockImage("logo.png")`
+3. **The library combines** them: `"images/" + "logo.png"` = `"images/logo.png"`
+4. **EResourceProvider loads** the final path: `provider.getResource("images/logo.png")`
 
-Your `BlockImage` (in the Core Model) defines `path = "logo.png"`.
+**Example:**
+```java
+// Step 1: Define base paths
+InternalAddresses addresses = InternalAddresses.builder()
+    .imageDictionary("images/")
+    .build();
 
-The library internally combines these two strings: `finalPath = "images/" + "logo.png"`.
+// Step 2: Create content with relative path
+BlockImage image = new BlockImage("logo.png");
 
-The library then asks the `EResourceProvider` to load the combined path: `provider.getResource(finalPath)`.
+// Step 3: Library combines: "images/" + "logo.png" = "images/logo.png"
+// Step 4: EResourceProvider receives: "images/logo.png"
+```
 
-The `EResourceProvider` does not know about `InternalAddresses`. It only ever receives the final, complete path.
+### Why This Separation?
 
-**Note on SimpleDocumentLayer:**
-The `SimpleDocumentBuilder` (e.g., addImage("logo.png")) bypasses the `InternalAddresses` object entirely. It automatically creates the full path (e.g., "images/logo.png") internally and passes that full path to the `EResourceProvider`.
+- **`InternalAddresses`**: High-level organization (where are my fonts/images?)
+- **`EResourceProvider`**: Low-level loading (how do I load this specific file?)
+
+This separation allows you to:
+- Organize resources logically in your document structure
+- Change the loading mechanism without touching your document code
+- Use the same document with different resource providers (classpath, filesystem, cloud, etc.)
+
+### Important: SimpleDocumentLayer
+
+The `SimpleDocumentBuilder` handles `InternalAddresses` automatically. When you call:
+```java
+builder.addImage("logo.png")
+```
+
+It internally adds the `"images/"` prefix and passes `"images/logo.png"` to your `EResourceProvider`. You don't need to manage `InternalAddresses` explicitly with the Simple Layer.
+
+## Summary
+
+- Use **`EClasspathResourceProvider`** for standard Java projects
+- Implement **custom providers** for cloud storage, databases, or external file systems
+- **`EResourceProvider`** handles the "how to load" question
+- **`InternalAddresses`** handles the "where to organize" question (Core/JSON Layer only)
+- The two work together seamlessly, but serve different purposes
