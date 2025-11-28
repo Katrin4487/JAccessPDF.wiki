@@ -107,6 +107,12 @@ For simple Maven projects, you can use the `EClasspathResourceProvider`, which w
 
 Once you've created your `EResourceProvider` instance, inject it into the `PdfGenerationFacade` constructor. This facade will be your main entry point for generating PDF files. We recommend using constructor injection for better testability and to follow dependency injection best practices.
 
+Before you can create your PDFDocument you have to create:
+
+1. a `FontFamilyList`: explained in Step 1
+2. a `StyleSheet`: explained in Step 2
+
+
 ### Step 2: Define Fonts
 ```java
 // 2. Define Fonts (Required for PDF/UA)
@@ -127,11 +133,67 @@ PDF/UA compliance requires embedded fonts. The framework uses a three-level hier
 **Using the Builder Pattern:**
 
 The builder chain simplifies font definition:
-- `addFontFamily("familyName")` starts a new font family (use this name later in your styles)
-- `addFont(path, style, weight)` adds font variants to the current family
-- `endFontFamily()` marks the end of a family definition (optional if you're done)
-- `build()` creates the final `FontFamilyList`
+* `addFontFamily("familyName")` starts a new font family (use this name later in your styles)
+* `addFont(path, style, weight)` adds font variants to the current family
+* `endFontFamily()` marks the end of a family definition (optional if you're done)
+* `build()` creates the final `FontFamilyList`
 
 The paths are relative to your `EResourceProvider` configuration. Only fonts registered in the `FontFamilyList` can be used in the PDF document.
 
-For more details, see [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/FontManagement).
+For more details, see [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/font-management).
+
+### Step 3: Define Styles
+```java
+// 3. Define Styles
+TextStyle.TextStyleFactory styleFactory = new TextStyle.TextStyleFactory(FONT_FAMILY_OPEN_SANS);
+TextStyle textDefault = styleFactory.normal(STYLE_TEXT_DEFAULT, 12);
+TextStyle textHeading = styleFactory.bold(STYLE_TEXT_H1, 24);
+
+// Page Style (A4 Portrait with default margins)
+PageMasterStyle pageStyle = new PageMasterStyle(PAGE_MASTER_NAME);
+// You could customize it further here, e.g.:
+// pageStyle.setMargin("3cm");
+
+// Element Styles (linking text styles to paragraphs/headlines)
+ElementStyle elementPara = ElementStyle.forParagraph(STYLE_ELEMENT_DEFAULT, textDefault);
+ElementStyle elementHeading = ElementStyle.forHeadline(STYLE_ELEMENT_H1, textHeading);
+
+// Build the StyleSheet
+StyleSheet styleSheet = StyleSheet.builder()
+    .addTextStyle(textDefault)
+    .addTextStyle(textHeading)
+    .addElementStyle(elementPara)
+    .addElementStyle(elementHeading)
+    .addPageMasterStyle(pageStyle)
+    .build();
+```
+
+The framework uses three types of styles that work together:
+
+**1. TextStyle** - Controls text appearance (font family, size, weight, style)
+- Use the `TextStyleFactory` for easier creation
+- Required when you need different font sizes or variants
+- Example: `styleFactory.bold(styleName, 24)` creates a 24pt bold text style
+- See [Manage TextStyles](https://github.com/Katrin4487/JAccessPDF/wiki/TextStyles)
+
+**2. ElementStyle** - Controls element formatting (paragraphs, headlines, list items, etc.)
+- Links a `TextStyle` to a specific element type
+- Elements inherit from parent if no style is specified
+- Use static helpers like `ElementStyle.forParagraph(...)` for common elements
+- See [Manage ElementStyles](https://github.com/Katrin4487/JAccessPDF/wiki/ElementStyles)
+
+**3. PageMasterStyle** - Controls page layout (margins, dimensions, etc.)
+- At least one page master style is required per document
+- Multiple pages can share the same style, or use different styles
+- Reference by name when creating page sequences
+- See [Manage PageMasterStyle](https://github.com/Katrin4487/JAccessPDF/wiki/PageMasterStyle)
+
+**Building the StyleSheet:**
+
+The `StyleSheet` builder collects all styles:
+- `addTextStyle(style)` - adds a text style
+- `addElementStyle(style)` - adds an element style
+- `addPageMasterStyle(style)` - adds a page master style
+- `build()` - creates the final `StyleSheet`
+
+For more information, see [Manage StyleSheet](https://github.com/Katrin4487/JAccessPDF/wiki/StyleSheet).
