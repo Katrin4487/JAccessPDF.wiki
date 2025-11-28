@@ -1,124 +1,116 @@
-`ElementStyle` is the central "glue" of the styling system. It connects a `TextStyle` (the font's appearance) to a set of layout properties (like alignment, spacing, or borders) and gives this combination a unique name that document elements (like `Paragraph` or `Headline`) can reference.
+# Element Styles
 
-Every element you add to your document (e.g., `new Paragraph("style-name", ...)` or `new Headline("style-name", ...)` refers to the name of an `ElementStyle` you define here.
+`ElementStyle` is the central connector in the styling system. It links a `TextStyle` (font appearance) with layout properties (alignment, spacing, borders) and gives this combination a unique name that document elements can reference.
 
-# The ElementStyle Record
+Every element in your document references an `ElementStyle` by name:
+```java
+new Paragraph("body-text", "content...")
+new Headline("h1", "title", 1)
+```
 
-The `ElementStyle` record holds three key pieces of information:
-
+## The ElementStyle Record
 ```java
 public record ElementStyle(
-    String name,           // Unique identifier (e.g., "body-paragraph", "h1")
-    String targetElement,  // The type of element this targets (e.g., "paragraph", "headline")
-    ElementStyleProperties properties // A polymorphic object holding specific properties
-) { ... }
+    String name,                      // Unique identifier (e.g., "body-paragraph", "h1")
+    String targetElement,             // Element type (e.g., "paragraph", "headline")
+    ElementStyleProperties properties // Style properties for this element type
+) { }
 ```
 
-* **name:** The unique ID you use to apply this style in your document content.
-* `targetElement:` A string (from `StyleTargetTypes`) that tells the library what kind of properties to expect (e.g., `StyleTargetTypes.PARAGRAPH`).
-* **properties**: The polymorphic object holding the actual style data. This will be an instance of `ParagraphStyleProperties`, `HeadlineStyleProperties`, `ListStyleProperties`, `TableCellStyleProperties`, etc., depending on the `targetElement`.
+- **name**: The unique ID used in your document content
+- **targetElement**: Element type from `StyleTargetTypes` (e.g., `StyleTargetTypes.PARAGRAPH`)
+- **properties**: Polymorphic object holding style data (`ParagraphStyleProperties`, `HeadlineStyleProperties`, etc.)
 
-# Creating Element Styles (Core Model)
+## Creating Element Styles
 
-Manually creating an `ElementStyle` object (using `new ElementStyle(...)`) is verbose, as you must first create and populate the correct properties object (e.g., `new ParagraphStyleProperties()`).
+### Simple Factory Methods (Basic Styles)
 
-To simplify this, the ElementStyle record provides two powerful sets of factory methods: simple factories (for basic styles) and builders (for advanced styles).
-
-## 1. Simple Factory Methods (for Basic Styles)
-
-Use these when you only need to link a TextStyle to an element, without adding other properties (like spacing or alignment).
-
+Use these when you only need to link a `TextStyle` without additional properties:
 ```java
-import de.fkkaiser.model.style.ElementStyle;
-import de.fkkaiser.model.style.TextStyle;
-// ... assume textStyleBody and textStyleH1 exist ...
+// Paragraph style
+ElementStyle bodyStyle = ElementStyle.forParagraph("body-text", textStyleBody);
 
-// Create an ElementStyle for paragraphs
-ElementStyle bodyStyle = ElementStyle.forParagraph(
-    "body-text",    // The name we will use in new Paragraph("body-text", ...)
-    textStyleBody   // The TextStyle object to use
-);
+// Headline style
+ElementStyle h1Style = ElementStyle.forHeadline("h1", textStyleH1);
 
-// Create an ElementStyle for headlines
-ElementStyle h1Style = ElementStyle.forHeadline(
-    "h1",           // The name we will use in new Headline("h1", ...)
-    textStyleH1     // The TextStyle object to use
-);
-
-// Other simple factories include:
-// ElementStyle.forList("bullet-list", textStyleBody);
-// ElementStyle.forTableCell("cell-style", textStyleBody);
-// ElementStyle.forTextRun("highlight-text", textStyleHighlight);
-// ...and so on.
+// Other factories:
+// ElementStyle.forList("bullet-list", textStyle);
+// ElementStyle.forTableCell("cell-style", textStyle);
+// ElementStyle.forTextRun("highlight-text", textStyle);
 ```
 
-## 2. Builder Methods (for Advanced Styles)
+### Builder Methods (Advanced Styles)
 
-This is the recommended approach for creating complex, reusable styles. The builder provides a fluent API to set all available properties for a specific element type.
+Use builders for complex styles with spacing, alignment, and other properties:
 
-Currently, `paragraphBuilder(...)` and `headlineBuilder(...)` are implemented.
-
-Advanced Paragraph Style Example:
-
+**Paragraph Example:**
 ```java
-import de.fkkaiser.model.style.ElementStyle;
-import de.fkkaiser.model.style.TextStyle;
-// ... assume textStyleBody exists ...
-
-// Use the paragraphBuilder for detailed control
-ElementStyle justifiedParagraph = ElementStyle.paragraphBuilder(
-    "body-justify", // The name of this new style
-    textStyleBody     // The base text style to use
-)
-    .withTextAlign("justify")  // Justify the text
-    .withTextIndent("1cm")     // Indent the first line
-    .withSpaceBefore("5pt")    // Add 5pt spacing above the paragraph
-    .withSpaceAfter("10pt")    // Add 10pt spacing below the paragraph
-    .withHyphenation(true)     // Enable automatic hyphenation
-    .build();                  // Build the final ElementStyle
-```
-
-Advanced Headline Style Example:
-
-```java
-import de.fkkaiser.model.style.ElementStyle;
-import de.fkkaiser.model.style.TextStyle;
-// ... assume textStyleH1 exists ...
-
-// Use the headlineBuilder
-ElementStyle h1KeepWithNext = ElementStyle.headlineBuilder(
-    "h1-keep",    // The name of this new style
-    textStyleH1     // The base text style to use
-)
-    .withSpaceBefore("12pt")   // Add space above the headline
-    .withSpaceAfter("6pt")     // Add space below the headline
-    .withKeepWithNext(true)  // Prevents a page break after this headline
+ElementStyle justifiedParagraph = ElementStyle.paragraphBuilder("body-justify", textStyleBody)
+    .withTextAlign("justify")
+    .withTextIndent("1cm")
+    .withSpaceBefore("5pt")
+    .withSpaceAfter("10pt")
+    .withHyphenation(true)
     .build();
 ```
 
-## How Element Styles are Used (Full Workflow)
+**Headline Example:**
+```java
+ElementStyle h1KeepWithNext = ElementStyle.headlineBuilder("h1-keep", textStyleH1)
+    .withSpaceBefore("12pt")
+    .withSpaceAfter("6pt")
+    .withKeepWithNext(true)  // Prevents page break after headline
+    .build();
+```
 
-1. **Define Fonts:** Create a `FontFamilyList` (see [Font Configuration](https://www.google.com/search?q=Fonts.md)).
-2. **Define Text Styles:** Create `TextStyle` objects (e.g., "body-text", "h1-text") using the `TextStyleFactory` (see [Defining Text Styles (TextStyle)](https://www.google.com/search?q=TextStyles.md)).
-3. **Define Element Styles:** Create `ElementStyle` objects (e.g., "main-paragraph", "main-heading") using the factory methods or builders shown above. This links your `TextStyle` (from step 2) to layout properties.
-4. **Build StyleSheet:** Add your `TextStyle` objects and your` ElementStyle` objects to the `StyleSheet.builder()`.
+Currently implemented builders: `paragraphBuilder()` and `headlineBuilder()`
 
+## Complete Styling Workflow
+
+**1. Define Fonts**
+```java
+FontFamilyList fontList = FontFamilyList.builder()
+    .addFontFamily("Roboto")
+        .addFont("fonts/Roboto-Regular.ttf", FontVariants.REGULAR)
+        .addFont("fonts/Roboto-Bold.ttf", FontVariants.BOLD)
+        .endFontFamily()
+    .build();
+```
+
+**2. Define Text Styles**
+```java
+TextStyle.TextStyleFactory factory = new TextStyle.TextStyleFactory("Roboto");
+TextStyle textBody = factory.normal("text-body", 12);
+TextStyle textH1 = factory.bold("text-h1", 24);
+```
+
+**3. Define Element Styles**
+```java
+ElementStyle bodyStyle = ElementStyle.forParagraph("body-paragraph", textBody);
+ElementStyle h1Style = ElementStyle.forHeadline("h1-headline", textH1);
+```
+
+**4. Build StyleSheet**
 ```java
 StyleSheet styleSheet = StyleSheet.builder()
-    .addTextStyle(textStyleBody)
-    .addTextStyle(textStyleH1)
+    .addTextStyle(textBody)
+    .addTextStyle(textH1)
     .addElementStyle(bodyStyle)
     .addElementStyle(h1Style)
-    // ... add PageMasterStyle, etc.
+    .addPageMasterStyle(pageStyle)
     .build();
 ```
 
-5. **Use in Document:** In your Document model, create elements using the name of the ElementStyle you defined in step 3.
- 
+**5. Use in Document**
 ```java
-Headline heading = new Headline("h1", "My Document Title", 1);
-Paragraph paragraph = new Paragraph("body-text", "Hello world, this is my paragraph...");
-
-// The library will automatically find the "h1" and "body-text" ElementStyles
-// in the StyleSheet and apply all their properties.
+Headline heading = new Headline("h1-headline", "My Document Title", 1);
+Paragraph paragraph = new Paragraph("body-paragraph", "Hello world...");
 ```
+
+The library automatically finds and applies the corresponding `ElementStyle` from your `StyleSheet`.
+
+## Related Documentation
+
+- [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/Fonts) - Configure fonts
+- [Text Styles](https://github.com/Katrin4487/JAccessPDF/wiki/TextStyles) - Define text appearance
+- [Page Master Styles](https://github.com/Katrin4487/JAccessPDF/wiki/PageMasterStyle) - Define page layout
