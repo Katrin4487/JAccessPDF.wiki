@@ -9,32 +9,7 @@ To use this library in your project, you need to add it as a dependency.
 
 You can add the library from Maven Central (once published) or directly from GitHub Packages.
 
-## Option 1: From Maven Central (Recommended)
-
-Once the library is officially released, it will be available from Maven Central.
-
-### Maven
-
-Add the following dependency to your project's pom.xml:
-
-```xml
-<dependency>
-    <groupId>de.fkkaiser</groupId>
-    <artifactId>api</artifactId>
-    <version>1.0.0</version>
-</dependency>
-```
-
-(Note: We recommend using the api artifact. It provides the high-level SimpleDocumentBuilder and includes the model artifact as a transitive dependency, so you only need to manage this one entry.)
-
-### Gradle
-
-If you are using Gradle, add this to your build.gradle file:
-
-implementation 'de.fkkaiser:api:1.0.0'
-
-
-## Option 2: From GitHub Packages (For development builds)
+## From GitHub Packages (For development builds)
 
 If you want to use the latest development builds, you can add the dependency directly from GitHub Packages.
 
