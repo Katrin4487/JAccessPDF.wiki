@@ -1,111 +1,104 @@
-Once you have configured your fonts using the `FontFamilyList` (see [Font Configuration](https://github.com/Katrin4487/JAccessPDF/wiki/Fonts.md)), the next step is to define reusable text styles using the `TextStyle` record.
+# Text Styles
 
-A `TextStyle` acts as a named template for how text should look. It combines font properties (family, size, weight, style) into a single definition that can be referenced throughout your document.
+Once you've configured your fonts (see [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/Fonts)), define reusable text styles using the `TextStyle` record.
 
-# Why Use Text Styles?
+A `TextStyle` is a named template that combines font properties (family, size, weight, style) into a single definition that can be referenced throughout your document.
 
-* **Consistency**: Ensures that all headings, body text, captions, etc., look uniform throughout the PDF.
-* **Maintainability**: Instead of setting font properties on every paragraph, you reference a named style. Changing the style (e.g., making all body text slightly larger) only requires modifying the `TextStyle` definition in one place.
-* **Separation of Concerns**: Separates the visual appearance (defined in `TextStyle` and `ElementStyle`) from the content (defined in `Paragraph`, `Headline`, etc.).
+## Why Use Text Styles?
 
-# The `TextStyle` Record
+**Consistency**: Ensures uniform appearance for headings, body text, captions, etc.
 
-The `TextStyle` record encapsulates the core properties of text appearance:
+**Maintainability**: Change all instances by modifying one style definition
 
+**Separation of Concerns**: Separates visual appearance from content structure
+
+## The TextStyle Record
 ```java
 public record TextStyle(
     String name,           // Unique identifier (e.g., "body-text", "heading1")
     String fontSize,       // Size with unit (e.g., "12pt", "16px")
-    String fontFamilyName, // Must match a name in FontFamilyList (e.g., "Roboto")
-    String fontWeight,     // Weight (e.g., "400", "700", "bold")
+    String fontFamilyName, // Must match a FontFamily name (e.g., "Roboto")
+    String fontWeight,     // Weight (e.g., "400", "700")
     String fontStyle       // Style ("normal", "italic", "oblique")
-) { ... }
+) { }
 ```
 
-**Key Points:**
+**Critical:** The `fontFamilyName` must exactly match a name from your `FontFamilyList`. Mismatches cause PDF/UA validation errors. The library validates this during PDF generation.
 
-* `name`: A unique string you choose to identify the style (e.g., "paragraph-style", "caption-italic"). This name is used later to link this text style to specific document elements (like paragraphs or table cells) via `ElementStyle`.
-* `fontFamilyName`: Crucially, this must exactly match the name of a FontFamily you defined in your `FontFamilyList`. If the names don't match, FOP won't find the correct font, potentially falling back to a default like Helvetica and causing PDF/UA validation errors. The library performs a validation check for this during PDF generation (see [Validation](https://github.com/Katrin4487/JAccessPDF/wiki/text-styles#validation) below).
-* `fontWeight` & `fontStyle`: Use standard CSS/FOP values. The `DefaultFontStyles` enum provides helpers for common weights ("400", "700") and retrieving the correct style strings ("normal", "italic", "oblique"). See the [Font Configuration](https://github.com/Katrin4487/JAccessPDF/wiki/Fonts.md) page for details on weights.
+## Creating Text Styles
 
-# Creating Text Styles
+### Recommended: Using TextStyleFactory
 
-You add `TextStyle` objects to your `StyleSheet` (usually via the StyleSheet.builder()). There are two main ways to create them:
-
-## 1. Using the TextStyleFactory (Recommended)
-
-The `TextStyleFactory` simplifies creating multiple styles that share the same font family. This is the cleanest and least error-prone method.
-
-**Steps:**
-
-Create a `TextStyleFactory` instance for a specific font family name.
-
-Use its convenient methods (`normal()`, `bold()`, `italic()`, etc.) to generate styles. These methods automatically use the correct font weight and style strings based on the `DefaultFontStyles` enum.
-
+The `TextStyleFactory` is the cleanest way to create multiple styles sharing the same font family:
 ```java
-import de.fkkaiser.model.style.TextStyle;
-import de.fkkaiser.model.style.StyleSheet;
+// 1. Create a factory for your font family
+TextStyle.TextStyleFactory factory = new TextStyle.TextStyleFactory("Roboto");
 
-// ... assume 'styleSheetBuilder' is an instance of StyleSheet.Builder ...
+// 2. Create styles with convenient methods
+TextStyle heading1 = factory.bold("h1-text", 24);           // 24pt bold
+TextStyle bodyText = factory.normal("body-text", 12);       // 12pt regular
+TextStyle emphasis = factory.italic("emphasis-text", 12);   // 12pt italic
+TextStyle strong = factory.boldItalic("strong-text", 12);   // 12pt bold italic
+TextStyle quote = factory.oblique("quote-text", 11);        // 11pt oblique
 
-// 1. Create a factory for the "Roboto" font family
-TextStyle.TextStyleFactory robotoFactory = new TextStyle.TextStyleFactory("Roboto");
-
-// 2. Create various styles using the factory
-TextStyle heading1 = robotoFactory.bold("h1-text", 24);         // 24pt bold, normal style
-TextStyle bodyText = robotoFactory.normal("body-text", 12);    // 12pt normal, normal style
-TextStyle emphasis = robotoFactory.italic("emphasis-text", 12); // 12pt normal weight, italic style
-TextStyle strong   = robotoFactory.boldItalic("strong-text", 12); // 12pt bold weight, italic style
-TextStyle quote    = robotoFactory.oblique("quote-text", 11);   // 11pt normal weight, oblique style
-
-// 3. Add the created styles to the StyleSheet
-styleSheetBuilder.addTextStyle(heading1);
-styleSheetBuilder.addTextStyle(bodyText);
-styleSheetBuilder.addTextStyle(emphasis);
-styleSheetBuilder.addTextStyle(strong);
-styleSheetBuilder.addTextStyle(quote);
-
-// StyleSheet styleSheet = styleSheetBuilder.build();
+// 3. Add to StyleSheet
+StyleSheet styleSheet = StyleSheet.builder()
+    .addTextStyle(heading1)
+    .addTextStyle(bodyText)
+    .addTextStyle(emphasis)
+    .addTextStyle(strong)
+    .addTextStyle(quote)
+    .build();
 ```
 
-The factory methods take the font size as an int (in points) and automatically append "pt". If you provide a size less than 1, it defaults to 12pt.
+**Factory Methods:**
+- `normal(name, size)` - Regular weight, normal style
+- `bold(name, size)` - Bold weight (700), normal style
+- `italic(name, size)` - Regular weight, italic style
+- `boldItalic(name, size)` - Bold weight, italic style
+- `oblique(name, size)` - Regular weight, oblique style
 
-## 2. Direct Construction (Verbose)
+Font size is in points (pt). Sizes less than 1 default to 12pt.
 
-You can also create `TextStyle` objects directly using the constructor. This is more verbose and requires you to manage the weight and style strings manually. It's generally only needed for non-standard styles (e.g., custom font weights like "300") or when deserializing from JSON.
+### Alternative: Direct Construction
 
+For custom font weights or JSON deserialization:
 ```java
-import de.fkkaiser.model.style.TextStyle;
-import de.fkkaiser.model.style.StyleSheet;
-import de.fkkaiser.model.font.DefaultFontStyles; // Helper for style string
-
-// ... assume 'styleSheetBuilder' is an instance of StyleSheet.Builder ...
-
 TextStyle customStyle = new TextStyle(
     "custom-light",          // name
-    "10px",                  // fontSize (note the unit 'px')
+    "10px",                  // fontSize (note the unit)
     "Open Sans",             // fontFamilyName
-    "300",                   // fontWeight (Light - non-standard)
-    FontVariants.REGULAR.toString() // fontStyle 
+    "300",                   // fontWeight (custom)
+    "normal"                 // fontStyle
 );
-
-styleSheetBuilder.addTextStyle(customStyle);
-
-// StyleSheet styleSheet = styleSheetBuilder.build();
 ```
-# Validation
 
-Before generating the PDF, the PdfGenerationFacade performs checks to ensure your font configuration is valid:
+Use the factory when possible—it's less error-prone.
 
-* **Font Family Existence:** It verifies that every fontFamilyName used in a `TextStyle` actually exists in the provided `FontFamilyList`. If a referenced family is missing, an `IllegalArgumentException` is thrown.
-* **Font Variant Existence:** It also checks if the specific combination of `fontWeight` and `fontStyle` defined in the `TextStyle` exists as a `FontType` within the referenced `FontFamily`. If the exact variant (e.g., "Roboto Bold Italic") is not defined in the `FontFamilyList`, an `IllegalArgumentException` is thrown.
+## Validation
 
-This "fail-fast" approach helps catch configuration errors early.
+The `PdfGenerationFacade` validates your configuration before generating PDFs:
 
-# How Text Styles are Used
+✅ **Font Family Exists**: Every `fontFamilyName` must exist in your `FontFamilyList`
 
-`TextStyle` objects define how text looks, but they don't directly style document elements like paragraphs or table cells. They serve as named definitions that are referenced by `ElementStyle` objects.
+✅ **Font Variant Exists**: The specific combination of `fontWeight` and `fontStyle` must be defined as a `FontType`
 
-Specifically, style properties classes like `ParagraphStyleProperties`, `TableCellStyleProperties`, etc. (which extend `TextBlockStyleProperties`) have a `setTextStyleName(String name)` method. This method creates the crucial link: it tells an element style (e.g., the style for a specific paragraph type) which `TextStyle` definition to use for its text rendering.
+If validation fails, an `IllegalArgumentException` is thrown with details about the missing font or variant.
 
-See the documentation on [Defining Element Styles](https://github.com/Katrin4487/JAccessPDF/wiki/ElementStyles.md) for the next step in the styling process.
+## Using Text Styles in Your Document
+
+`TextStyle` objects are referenced by `ElementStyle` objects, which apply them to document elements:
+```java
+// Define text style
+TextStyle bodyTextStyle = factory.normal("body-text", 12);
+
+// Link it to an element style
+ElementStyle paragraphStyle = ElementStyle.forParagraph("para-default", bodyTextStyle);
+
+// Use in document
+Paragraph para = new Paragraph("para-default", "Your content here");
+```
+
+The `name` you assign to a `TextStyle` is how you reference it in element style definitions.
+
+For more details on styling elements, see [Element Styles](https://github.com/Katrin4487/JAccessPDF/wiki/ElementStyles).
