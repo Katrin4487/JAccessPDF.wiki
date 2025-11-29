@@ -346,7 +346,4 @@ styleSheet.addPageMasterStyle(style);
 
 ## Related Documentation
 
-- [StyleSheet](StyleSheet.md) - Managing all styles together
-- [PageSequence](PageSequence.md) - Using page master styles in documents
-- [Text Styles](TextStyles.md) - Styling text content
-- [Element Styles](ElementStyles.md) - Styling document elements
+-- coming soon --
