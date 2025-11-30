@@ -12,6 +12,7 @@
 * **[Defining Text Styles](text-styles)**
 * **[Defining Element Style](element-styles)**
 * **[Defining PageMasterStyles](page-master-styles)**
+* **[Defining Sections and Section-Styles](sections)**
 
 
 ### Für Entwickler
