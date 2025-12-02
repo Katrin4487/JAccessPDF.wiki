@@ -13,6 +13,7 @@
 * **[Defining Element Style](element-styles)**
 * **[Defining PageMasterStyles](page-master-styles)**
 * **[Defining Sections and Section-Styles](sections)**
+* **[Defining TextBlocks and TextBlock-Styles](textblocks)**
 
 
 ### Für Entwickler
