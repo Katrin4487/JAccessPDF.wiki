@@ -139,18 +139,14 @@ Symbol or text displayed before the section content:
   "target": "section",
   "properties": {
     "section-marker": "§"
+    "text-style-name" : "paragraph-default"
   }
 }
 ```
 
 **Result:** `§ This is the section content...`
 
-**Common markers:**
-- `"§"` - Legal paragraphs
-- `"►"` - Emphasized sections
-- `"⚠️"` - Warnings
-- `"ℹ️"` - Information
-- `"•"` - Bullet-style sections
+**Please Note:** You have to set a `text-style-name` (name of a given `TextStyle`) that section-marker works! This is because an accessible PDF needs an embed font.
 
 ### Keep Together
 
@@ -295,7 +291,8 @@ Section conclusion = new Section(
       "properties": {
         "background-color": "#fff3cd",
         "border": "2pt solid #ff6b6b",
-        "section-marker": "⚠️"
+        "section-marker": "Note:",
+        "text-style-name": "default-paragraph"
       }
     },
     {
@@ -420,64 +417,3 @@ Section chapter = new Section(
 }
 ```
 
-## Best Practices
-
-### ✅ Do
-
-- **Use variants semantically** - `NOTE` for important information, `ASIDE` for supplementary content
-- **Provide alt-text** for accessibility when content has specific meaning
-- **Use `keep-together`** for short, important sections (warnings, notices)
-- **Set `break-before="page"`** for major sections (chapters, appendices)
-- **Nest sections** to create clear document hierarchy
-- **Apply consistent styling** through variant-based styles
-
-### ❌ Don't
-
-- **Don't use `keep-together`** on large sections (they won't fit on one page)
-- **Don't overuse page breaks** - only for major structural divisions
-- **Don't nest sections too deeply** - keep hierarchy readable (max 3-4 levels)
-- **Don't forget alt-text** for semantically important sections
-- **Don't use empty sections** - sections should contain meaningful content
-
-## Troubleshooting
-
-### Section Breaks Across Pages Despite `keep-together`
-
-**Problem:** Section with `keep-together: true` still breaks across pages
-
-**Solution:** Section is too large to fit on one page. Either:
-- Reduce section content
-- Remove `keep-together`
-- Split into smaller sections
-
-### Variant Styles Not Applied
-
-**Problem:** Section with variant doesn't get expected styling
-
-**Solution:** Check style naming convention:
-```json
-// Correct
-"name": "notice-box.note"
-
-// Wrong
-"name": "notice-box-note"
-```
-
-Style key must be `styleClass.variant` (with dot).
-
-### Page Breaks Not Working
-
-**Problem:** `break-before: "page"` doesn't create page break
-
-**Solution:** Ensure:
-- Value is lowercase: `"page"` not `"PAGE"`
-- No typos in property name: `"break-before"` not `"breakBefore"`
-- Style is properly linked to section via `styleClass`
-
-## Related Documentation
-
-- [Section Styles](SectionStyles.md) - Detailed style properties
-- [Section Variants](SectionVariant.md) - Semantic variant types
-- [Element Styles](ElementStyles.md) - General element styling
-- [PDF/UA Structure](PDFUA.md) - Accessibility and structure roles
-- [Page Master Styles](PageMasterStyles.md) - Page layout configuration
