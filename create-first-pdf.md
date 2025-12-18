@@ -89,4 +89,5 @@ This code will create a file named `hello-world.pdf` in the root directory of yo
 
 Now that you've created your first document, you can explore more features:
 
-[Adding more content](https://github.com/Katrin4487/JAccessPDF/wiki/adding-lists-tables-images): Learn how to add lists, tables, and images at 
+[Adding more content](https://github.com/Katrin4487/JAccessPDF/wiki/adding-lists-tables-images): Learn how to add lists, tables, and images 
+[Getting more individuality](): Learn how to use the Core Modell 
