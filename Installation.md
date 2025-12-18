@@ -7,13 +7,9 @@ To use this library in your project, you need to add it as a dependency.
 
 # Add the Dependency
 
-You can add the library from Maven Central (once published) or directly from GitHub Packages.
+You can add the library directly from GitHub Packages.
 
-## From GitHub Packages (For development builds)
-
-If you want to use the latest development builds, you can add the dependency directly from GitHub Packages.
-
-### Maven
+## Maven
 
 Add the GitHub Packages repository to your pom.xml's` <repositories>` section. This tells Maven where to find the package.
 
@@ -64,17 +60,6 @@ Replace `YOUR_GITHUB_USERNAME` with your own GitHub username and `YOUR_PERSONAL_
 This library uses SLF4J (Simple Logging Facade for Java) for all internal logging.
 
 This means the library does not force a specific logging framework on your application. To see the log output, you must provide a compatible logging backend.
-
-If your project doesn't have one, we recommend adding Logback:
-
-<!-- Example: Adding Logback (via Maven) -->
-<dependency>
-    <groupId>ch.qos.logback</groupId>
-    <artifactId>logback-classic</artifactId>
-    <version>1.5.6</version> <!-- Use a recent version -->
-    <scope>runtime</scope>
-</dependency>
-
 
 # Next Steps
 
