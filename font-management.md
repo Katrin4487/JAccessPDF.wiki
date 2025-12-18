@@ -28,3 +28,37 @@ The font system uses a three-level hierarchy:
 
 The fluent builder API is the cleanest way to configure fonts:
 ```java
+
+FontFamilyList fontFamilyList = FontFamilyList.builder()
+                .addFontFamily(FONT_FAMILY_NAME)
+                .addFont("/fonts/Roboto-Black.ttf", FontStyleValue.NORMAL,"400") //normal text
+                .addFont("/fonts/Roboto-Bold.ttf",FontStyleValue.NORMAL,"700") //bold text
+                .addFont("/fonts/Roboto-BlackItalic.ttf",FontStyleValue.ITALIC,"400") //italic text
+                .build();
+```
+
+You can also use a fonts.json file, even if styles and/or elements are passed as objects.
+This `.json` looks as follows:
+
+```json
+{
+  "font-families": [
+    {
+      "font-family": "Roboto",
+      "types": [
+         { "path": "fonts/Roboto-Light.ttf", "font-weight": "400", "font-style": "normal" },
+        { "path": "fonts/Roboto-Bold.ttf", "font-weight": "700", "font-style": "normal" },
+        { "path": "fonts/Roboto-LightItalic.ttf", "font-weight": "400", "font-style": "italic" },
+        { "path": "fonts/Roboto-BoldItalic.ttf", "font-weight": "700", "font-style": "italic" }
+      ]
+    }
+  ]
+}
+```
+To transform your `.json` to a FontFamilyList-Object you can do something like this:
+```java
+ InputStream fontStream = getResourceAsStream("your/path/to/your/fonts.json");
+/*...*/
+ FontFamilyListReader fontFamilyListReader = new FontFamilyListReader();
+        FontFamilyList fontFamilyList = fontFamilyListReader.readJson(fontStream);
+``
