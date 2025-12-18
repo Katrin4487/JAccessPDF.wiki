@@ -252,4 +252,6 @@ Document document = Document.builder(metadata)
     .build();
 ```
 
-Each element (like `Headline` or `Paragraph`) references the style name you defined in Step 3, creating the connection between content and formatting.
+Each element maps to a style name defined in Step 3, connecting content to its visual format.
+
+It is also possible to configure default styles for standard elements. These defaults serve as a fallback and are used automatically if an element has no explicit style defined.
