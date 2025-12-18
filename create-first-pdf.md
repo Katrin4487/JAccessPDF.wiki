@@ -89,6 +89,4 @@ This code will create a file named `hello-world.pdf` in the root directory of yo
 
 Now that you've created your first document, you can explore more features:
 
-[Adding More Content]: Learn how to add lists, tables, and images.
-
-[Accessibility Features]: Discover how to set document language, add alt-text, and ensure a logical content order.
+[Adding more content](https://github.com/Katrin4487/JAccessPDF/wiki/adding-lists-tables-images): Learn how to add lists, tables, and images at 
