@@ -12,13 +12,13 @@ new Headline("h1", "title", 1)
 ```java
 public record ElementStyle(
     String name,                      // Unique identifier (e.g., "body-paragraph", "h1")
-    String targetElement,             // Element type (e.g., "paragraph", "headline")
+    ElementTargetType targetElement,  // Element type (e.g., ElementTargetType.PARAGRAPH)
     ElementStyleProperties properties // Style properties for this element type
 ) { }
 ```
 
 - **name**: The unique ID used in your document content
-- **targetElement**: Element type from `StyleTargetTypes` (e.g., `StyleTargetTypes.PARAGRAPH`)
+- **targetElement**: Element type from the `ElementTargetType` enum (e.g., `ElementTargetType.PARAGRAPH`)
 - **properties**: Polymorphic object holding style data (`ParagraphStyleProperties`, `HeadlineStyleProperties`, etc.)
 
 ## Creating Element Styles
@@ -46,7 +46,7 @@ Use builders for complex styles with spacing, alignment, and other properties:
 **Paragraph Example:**
 ```java
 ElementStyle justifiedParagraph = ElementStyle.paragraphBuilder("body-justify", textStyleBody)
-    .withTextAlign("justify")
+    .withTextAlign(TextAlign.JUSTIFY)
     .withTextIndent("1cm")
     .withSpaceBefore("5pt")
     .withSpaceAfter("10pt")
@@ -63,7 +63,7 @@ ElementStyle h1KeepWithNext = ElementStyle.headlineBuilder("h1-keep", textStyleH
     .build();
 ```
 
-Currently implemented builders: `paragraphBuilder()` and `headlineBuilder()`
+Currently implemented builders: `paragraphBuilder()`, `headlineBuilder()`, `imageBuilder()`, and `textRunBuilder()`
 
 ## Complete Styling Workflow
 
@@ -112,5 +112,5 @@ The library automatically finds and applies the corresponding `ElementStyle` fro
 ## Related Documentation
 
 - [Font Management](https://github.com/Katrin4487/JAccessPDF/wiki/Fonts) - Configure fonts
-- [Text Styles](https://github.com/Katrin4487/JAccessPDF/wiki/TextStyles) - Define text appearance
-- [Page Master Styles](https://github.com/Katrin4487/JAccessPDF/wiki/PageMasterStyle) - Define page layout
+- [Text Styles](https://github.com/Katrin4487/JAccessPDF/wiki/text-styles) - Define text appearance
+- [Page Master Styles](https://github.com/Katrin4487/JAccessPDF/wiki/page-master-styles) - Define page layout
