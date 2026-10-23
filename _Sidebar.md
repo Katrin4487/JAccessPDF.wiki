@@ -3,7 +3,7 @@
 ### First Steps 
 * **[Installation](Installation)**
 * **[Create Your First PDF (Hello World)](create-first-pdf)**
-* **[Adding Lists, Tables and Images with the SimpleDocument Layer](adding-lists-tables-images)**
+* **[Adding Lists, Tables, Images and Markdown with the SimpleDocument Layer](adding-lists-tables-images)**
 
 ### Using the Core Model
 * **[Hello World](Hello-World)**
@@ -15,6 +15,7 @@
 * **[Defining Sections and Section-Styles](sections)**
 * **[Defining TextBlocks and TextBlock-Styles](textblocks)**
 * **[Working with Templates (Master Bundle)](master-bundle)**
+* **[Markdown Support](markdown-support)**
 
 
 ### Für Entwickler

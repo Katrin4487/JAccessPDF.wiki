@@ -113,3 +113,39 @@ The SimpleTable helper provides a fluent API to build your table step-by-step. H
 * `SimpleTableCell.of(String text)`: Creates a new cell that contains a single, simple paragraph of text.
 *` cell.withColspan(int count)` / `cell.withRowspan(int count)`: (Assuming withRowspan is available) Allows the cell to span multiple columns or rows.
 * `cell.addParagraph(String text)` / `cell.addUnorderedList(...)`: The most powerful feature. A SimpleTableCell is a mini-document and can contain other simple elements like paragraphs, lists, or even images.
+
+# Adding Markdown
+
+If your content already exists as Markdown (e.g. from a CMS, a text field, or a file), you don't have to break it apart into individual `addHeading`/`addParagraph`/`addUnorderedList` calls. `addMarkdown(String)` converts a Markdown string directly into the corresponding document elements.
+
+```java
+import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+
+//...
+
+SimpleDocumentBuilder.create("Markdown Example")
+        .addHeading("Markdown Example")
+        .addMarkdown("""
+                A paragraph with **bold**, *italic*, and `code` text, \
+                plus a [link](https://example.com).
+
+                ## A Sub-Heading
+
+                - First point
+                - Second point
+                  - Nested point
+                """)
+        .build()
+        .saveAs("my-markdown-example.pdf");
+```
+
+## What's Supported
+
+* Headings (`#` through `######`)
+* Paragraphs, including inline `**bold**`, `*italic*`, `` `code` ``, and `[links](url)`
+* Bullet and ordered lists, including nesting
+* An image on its own (`![alt text](path.png)`) is converted to a `BlockImage` - the same accessibility rule as `addImage` applies: an empty alt text (`![](path.png)`) marks the image as decorative.
+
+## What's Not Supported (Yet)
+
+Block quotes, fenced/indented code blocks, tables, raw HTML, and images mixed with other text in the same paragraph aren't converted yet. Using one of these throws a `MarkdownConversionException` with a message naming the exact construct, rather than silently dropping or misrendering it. If you need tables today, use `SimpleTable` as shown above.

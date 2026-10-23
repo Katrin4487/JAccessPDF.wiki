@@ -9,8 +9,8 @@ If you are looking for a way to create more complex documents we recommend to us
 The following example demonstrates how to create a new document, add a heading and a paragraph, and then finalize the document structure.
 
 ```java
-import de.fkkaiser.api.SimpleDocumentBuilder;
-import de.fkkaiser.api.SimpleDocument;
+import de.fkkaiser.api.simplelayer.SimpleDocumentBuilder;
+import de.fkkaiser.api.simplelayer.SimpleDocument;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;

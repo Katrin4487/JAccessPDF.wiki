@@ -65,7 +65,7 @@ Consider implementing your own `EResourceProvider` when:
 
 Here's a practical example for loading resources from a configurable directory:
 ```java
-import de.fkkaiser.api.EResourceProvider;
+import de.fkkaiser.api.utils.EResourceProvider;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
